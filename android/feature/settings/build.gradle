@@ -28,3 +28,19 @@ tasks.withType(Test).configureEach {
     }
     maxHeapSize = '640m'
 }
+dependencies {
+    testImplementation 'io.github.takahirom.roborazzi:roborazzi:1.50.0'
+    testImplementation 'io.github.takahirom.roborazzi:roborazzi-compose:1.50.0'
+}
+tasks.withType(Test).configureEach {
+    def recording = providers.gradleProperty('irisRecordScreens').orNull == 'true'
+    def screenshots = project.file('src/test/snapshots')
+    systemProperty 'iris.snapshots', screenshots.absolutePath
+    systemProperty 'roborazzi.test.record', recording.toString()
+    systemProperty 'roborazzi.test.verify', (!recording).toString()
+    if (recording) {
+        outputs.upToDateWhen { false }
+    } else {
+        inputs.files(fileTree(screenshots))
+    }
+}
