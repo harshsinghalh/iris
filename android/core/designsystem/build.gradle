@@ -6,3 +6,4 @@ plugins {
 apply from: rootProject.file('common.gradle')
 android { namespace = 'app.iris.designsystem' }
 apply from: rootProject.file('compose.gradle')
+dependencies { implementation libs.activity }

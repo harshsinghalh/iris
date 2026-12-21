@@ -7,20 +7,19 @@ import app.iris.enginebridge.IrisEngine
 import app.iris.enginebridge.PrivateStore
 import dagger.Module
 import dagger.Provides
+import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
+import dagger.hilt.android.EntryPointAccessors
 import dagger.hilt.android.HiltAndroidApp
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
-import javax.inject.Inject
 import javax.inject.Singleton
 
 @HiltAndroidApp
 class IrisApplication : Application() {
-    @Inject lateinit var engine: IrisEngine
-
     override fun onCreate() {
         super.onCreate()
-        DeviceMonitor(engine).attach(this)
+        DeviceMonitor(dependencies().engine()).attach(this)
     }
 }
 
@@ -35,3 +34,13 @@ object EngineModule {
     @Singleton
     fun store(@ApplicationContext context: Context) = PrivateStore(context)
 }
+
+@EntryPoint
+@InstallIn(SingletonComponent::class)
+interface EngineAccess {
+    fun engine(): IrisEngine
+    fun store(): PrivateStore
+}
+
+fun Context.dependencies(): EngineAccess =
+    EntryPointAccessors.fromApplication(applicationContext, EngineAccess::class.java)

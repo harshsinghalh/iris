@@ -34,3 +34,10 @@ ADB listed no attached device. Hardware performance, acceleration, UI and releas
 - Native gate commit 0f70f86. Checked all six TTFs and six OFL notices against parity-fixtures/fonts.json before copying. Kept their exact bytes.
 - Gradle 8.14.3, Kotlin 2.2.21, JDK 21 with JVM target 17, minSdk 28 and compileSdk 36. Fixed the Kotlin JVM target lookup in the shared Gradle script and updated Groovy property assignments.
 - FOSS compilation reached the app after the three core modules. The first design system report shows five stable classes and three skippable composables. The app and lint gate still need verification.
+
+## Phase 2 · foundation gate passed on 2026-12-20
+
+- First run flagged file locations, unlabelled color values and Android host classes in the UI report. Moved each source under its package, named all palette values and separated Android lifecycle hosts from the Compose screen. The checker now also fails if any Compose module is missing its report.
+- `./gradlew :app:clean :app:assembleFossDebug :app:assembleStandardDebug :core:testDebugUnitTest detekt ktlintCheck stabilityCheck --continue --warning-mode all` completed successfully in 2m 53s. 187 tasks, 94 executed, 93 up to date. Eight tests passed with zero failures and zero skipped. Four Compose reports passed the stability check. No Detekt or ktlint findings.
+- `python verify-package.py` verified 20 libraries in each APK including both ABIs, plus six original TTFs and six matching license files. No GGUF or key file was packaged. `apksigner verify --verbose` showed one debug signer and v2 verification on both APKs. `zipalign -c -P 16 4` passed on both. The repeatable command is `bash android/verify.sh`.
+- These are debug packaging checks. No signed production release, published artifact or device result exists. The private patch restored byte-for-byte into a separate checkout using `git am --keep-cr`.

@@ -36,7 +36,7 @@ fun recommendedModel(context: Context): String {
 suspend fun obtain(
     context: Context,
     id: String,
-    onProgress: (Long, Long) -> Transfer,
+    onProgress: (Long, Long) -> Transfer
 ): TransferResult = withContext(Dispatchers.IO) {
     val observer = object : Progress {
         override fun update(received: ULong, total: ULong): UByte =

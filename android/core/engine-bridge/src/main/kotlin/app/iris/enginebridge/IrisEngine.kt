@@ -32,8 +32,8 @@ private const val MIN_TIMEOUT = 5
 private const val MAX_TIMEOUT = 240
 
 sealed interface Event {
-    data class Stream(val text: String): Event
-    data class Finished(val json: String): Event
+    data class Stream(val text: String) : Event
+    data class Finished(val json: String) : Event
 }
 data class Server(val url: String, val model: String)
 
@@ -152,7 +152,14 @@ class IrisEngine(private val context: Context) {
     }
 }
 
-fun resolveEdits(json: String, rejected: Collection<Int>) = JSONObject(applyHunks(json, rejected.map { it.toUInt() }))
+fun resolveEdits(json: String, rejected: Collection<Int>) = JSONObject(
+    applyHunks(
+        json,
+        rejected.map {
+            it.toUInt()
+        }
+    )
+)
 
 fun quickDecision(json: String, mode: String): String = quick(json, mode)
 

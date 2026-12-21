@@ -15,7 +15,7 @@ internal fun requiresEviction(level: Int) = level == RUNNING_CRITICAL || level >
 
 internal fun throttle(status: Int) = status >= SEVERE
 
-class DeviceMonitor(private val engine: IrisEngine): ComponentCallbacks2 {
+class DeviceMonitor(private val engine: IrisEngine) : ComponentCallbacks2 {
     fun attach(context: Context) {
         context.registerComponentCallbacks(this)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {

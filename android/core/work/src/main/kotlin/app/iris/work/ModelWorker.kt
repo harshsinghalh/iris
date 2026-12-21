@@ -18,13 +18,15 @@ import app.iris.enginebridge.obtain
 
 private const val CHANNEL = "iris.downloads"
 
-class ModelWorker(context: Context, params: WorkerParameters): CoroutineWorker(context, params) {
+class ModelWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
     private val model = inputData.getString(MODEL).orEmpty()
     private var last = -1
 
     override suspend fun doWork(): Result {
         val manager = applicationContext.getSystemService(NotificationManager::class.java)
-        manager.createNotificationChannel(NotificationChannel(CHANNEL, "Model downloads", NotificationManager.IMPORTANCE_LOW))
+        manager.createNotificationChannel(
+            NotificationChannel(CHANNEL, "Model downloads", NotificationManager.IMPORTANCE_LOW)
+        )
         setForeground(notification(0))
         val outcome = obtain(applicationContext, model) { current, total ->
             val percent = percentage(current, total)
@@ -44,8 +46,16 @@ class ModelWorker(context: Context, params: WorkerParameters): CoroutineWorker(c
     }
 
     private fun action(transfer: Transfer): PendingIntent {
-        val intent = Intent(applicationContext, TransferReceiver::class.java).setAction(transfer.name).putExtra(MODEL, model)
-        return PendingIntent.getBroadcast(applicationContext, model.hashCode(), intent, PendingIntent.FLAG_IMMUTABLE)
+        val intent = Intent(
+            applicationContext,
+            TransferReceiver::class.java
+        ).setAction(transfer.name).putExtra(MODEL, model)
+        return PendingIntent.getBroadcast(
+            applicationContext,
+            model.hashCode(),
+            intent,
+            PendingIntent.FLAG_IMMUTABLE
+        )
     }
 
     private fun notification(percent: Int): ForegroundInfo {
@@ -53,8 +63,18 @@ class ModelWorker(context: Context, params: WorkerParameters): CoroutineWorker(c
             .setSmallIcon(android.R.drawable.stat_sys_download)
             .setContentTitle("Downloading Iris · $model")
             .setProgress(FULL, percent, false).setOnlyAlertOnce(true).setOngoing(true)
-            .addAction(0, "Pause", action(Transfer.Pause)).addAction(0, "Cancel", action(Transfer.Cancel)).build()
-        val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC else 0
+            .addAction(
+                0,
+                "Pause",
+                action(Transfer.Pause)
+            ).addAction(0, "Cancel", action(Transfer.Cancel)).build()
+        val type = if (Build.VERSION.SDK_INT >=
+            Build.VERSION_CODES.Q
+        ) {
+            ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC
+        } else {
+            0
+        }
         return ForegroundInfo(model.hashCode(), note, type)
     }
 }

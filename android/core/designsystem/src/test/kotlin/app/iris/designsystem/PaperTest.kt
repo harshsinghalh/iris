@@ -12,7 +12,7 @@ class PaperTest {
             val palette = colors(mode)
             val ink = palette.ink.primary.luminance()
             val canvas = palette.paper.canvas.luminance()
-            assertTrue((maxOf(ink,canvas) + 0.05f) / (minOf(ink,canvas) + 0.05f) >= 7f)
+            assertTrue((maxOf(ink, canvas) + 0.05f) / (minOf(ink, canvas) + 0.05f) >= 7f)
         }
     }
 

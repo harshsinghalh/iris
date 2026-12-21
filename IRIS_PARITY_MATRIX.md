@@ -34,3 +34,14 @@ All paths below are under android-core-rust/crates. Tests are colocated with the
 | check, cancel, prewarm, selftest | Runtime.check, cancel, prewarm, selftest and stats | examples/live.rs checks real Tiny through Runtime |
 | partial_delta and terminal events | Listener.token and reset carry provisional UTF-8 updates. A complete Answer or typed IrisError terminates the request. | split_utf8 and live host test |
 | Private state | Store.open, put and list | vault_crosses_binding_boundary |
+
+## Android foundation
+
+| Area | Implementation under android | Verification |
+|---|---|---|
+| FOSS and standard, Hilt, native loading | app/build.gradle, app/src/main/kotlin/app/iris/IrisApplication.kt, core/engine-bridge/build.gradle | verify-package.py checks both archives and compares the linked files, all fonts and license digests |
+| Paper, Ink Dark, OLED, six type families | core/designsystem/src/main/kotlin/app/iris/designsystem/Paper.kt | PaperTest checks primary text contrast and pure black OLED |
+| Grain, misregistration, press and bloom | Printing.kt and Stamps.kt in the same package | stabilityCheck inspects all Compose projects. Device motion and screenshots remain open. |
+| ComponentCallbacks2, thermal observer, flow coalescing and idle unload | core/engine-bridge/src/main/kotlin/app/iris/enginebridge/DeviceMonitor.kt and IrisEngine.kt | DevicePolicyTest |
+| Keystore-wrapped SQLCipher key | PrivateStore.kt in the engine bridge | Rust encryption tests and binding tests. Hardware key behavior requires device verification. |
+| Pinned model downloads, foreground service controls and battery constraints | Models.kt and core/work/src/main/kotlin/app/iris/work/ModelWorker.kt, Transfers.kt | TransfersTest checks progress and per-model action isolation |

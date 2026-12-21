@@ -33,6 +33,12 @@ tasks.register('stabilityCheck') {
     doLast {
         def reports = fileTree(rootDir).matching { include '**/build/compose/**/*-classes.txt','**/build/compose/**/*-composables.txt' }.files
         if (!reports.any { it.name.endsWith('-composables.txt') }) throw new GradleException("Compose reports missing")
+        subprojects.findAll { it.plugins.hasPlugin('org.jetbrains.kotlin.plugin.compose') }.each { ui ->
+            def dir = ui.layout.buildDirectory.dir('compose').get().asFile
+            if (!reports.any { it.toPath().startsWith(dir.toPath()) && it.name.endsWith('-composables.txt') }) {
+                throw new GradleException("Missing Compose report for $ui.path")
+            }
+        }
         def errors = []
         reports.each { report ->
             report.eachLine { line ->

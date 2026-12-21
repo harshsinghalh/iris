@@ -32,7 +32,10 @@ private fun wrappingKey(mayCreate: Boolean): SecretKey {
     if (existing != null) return existing
     check(mayCreate) { "Device key unavailable" }
     val generator = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, PROVIDER)
-    val spec = KeyGenParameterSpec.Builder(ALIAS, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT)
+    val spec = KeyGenParameterSpec.Builder(
+        ALIAS,
+        KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT
+    )
         .setKeySize(AES_BITS).setBlockModes(KeyProperties.BLOCK_MODE_GCM)
         .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE).build()
     generator.init(spec)
@@ -65,8 +68,8 @@ private fun databaseKey(root: File, database: File): ByteArray {
 }
 
 class PrivateStore(context: Context) {
-    private val root = context.noBackupFilesDir
     private val vault by lazy {
+        val root = context.noBackupFilesDir
         val database = File(root, "iris.db")
         val key = databaseKey(root, database)
         try {
