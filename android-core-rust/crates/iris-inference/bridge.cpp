@@ -157,3 +157,11 @@ extern "C" int iris_run(Engine* e,const char* prompt,const char* system,int max,
         return -3;
     }catch(...){return -1;}
 }
+extern "C" bool iris_warm(Engine* e,const char* prompt,const char* system,ggml_abort_callback abort,void* stop) noexcept {
+    try {
+        llama_set_abort_callback(e->ctx,abort,stop);
+        ResetAbort guard{e->ctx};
+        e->prepare(prompt,system);
+        return !e->state.empty();
+    } catch(...){return false;}
+}

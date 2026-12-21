@@ -1,0 +1,4 @@
+[bindings.kotlin]
+package_name = "app.iris.nativecore"
+cdylib_name = "iris_uniffi"
+android = true

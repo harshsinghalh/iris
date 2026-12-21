@@ -12,3 +12,19 @@
 - `cd android-core-rust && ./build-llama.sh host x86_64` and `./build-llama.sh arm64-v8a` use the desktop b12110 pin, Android NDK r29 and API 28. ARM compilation identified 13 implicit half-to-float conversions in two third-party KleidiAI sources.
 - `cargo test -p iris-protector` passed 3 tests including 10,000 generated inputs. `cargo test -p iris-diff` passed 2. `cargo test -p iris-rewriter` passed 11 including all 100 chunk vectors, 30 parser vectors and 288 Quick Fix decisions.
 - `cargo test -p iris-inference -p iris-models -p iris-storage -p iris-openai-local` passed 6 tests, including encrypted reopen, corruption and opt-in network checks. A cross-build range syntax error in the tier advisor was corrected. Full workspace and binding checks remain open.
+
+## Phase 1 · native gate passed on 2026-12-20
+
+The initial core commit was 67c33e4. The following checks use all eight crates and the linked bridge. All paths are relative to android-core-rust.
+
+- `./build-llama.sh host x86_64` and `./build-llama.sh arm64-v8a` linked CPU builds, four selected ARM variants, KleidiAI and Vulkan. Explicit scalar promotions removed the 13 Clang warnings. CMake 3.31 prints an upstream FetchContent policy advisory at configure time.
+- `./verify.sh` ran `cargo fmt --all --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace --locked` and `cargo test --workspace --all-features --locked`. Each test configuration passed 25 tests, none failed or ignored. The protector runs 10,000 generated cases per configuration. UniFFI 0.29.4 generated target/android/kotlin/app/iris/nativecore/iris_uniffi.kt.
+- `./android.sh` ran `cargo ndk -P 28 --link-libcxx-shared -t arm64-v8a -t x86_64 -o "$PWD/target/android/jniLibs" build --release --locked -p iris-uniffi`. Both targets linked. The packaging checks passed for 10 ARM and 6 x86_64 libraries, including their non-system dependencies.
+- `cargo run --locked --example live -p iris-uniffi --features cli -- "$IRIS_HOME/tiny.gguf"` passed on Linux CPU. Parallel compilation was running. Verification plus mmap took 21704 ms in a debug Rust build. Both requests reused the prefix. A protected mention survived correction and a clean sentence was unchanged.
+
+| Host input | First token ms | Total ms | Tokens | Tokens/s including prompt |
+|---|---:|---:|---:|---:|
+| Correction | 2260 | 6415 | 11 | 1.71 |
+| Already correct | 680 | 1873 | 5 | 2.67 |
+
+ADB listed no attached device. Hardware performance, acceleration, UI and release verification are open. No GitHub push, release or published checksum.

@@ -191,3 +191,40 @@ mod tests {
         assert_eq!(out, "✓👩🏽‍💻नमस्ते");
     }
 }
+unsafe extern "C" {
+    fn iris_warm(
+        ptr: *mut c_void,
+        prompt: *const c_char,
+        prefix: *const c_char,
+        abort: extern "C" fn(*mut c_void) -> bool,
+        stop: *mut c_void,
+    ) -> bool;
+}
+impl Engine {
+    pub fn warm(
+        &mut self,
+        prompt: &str,
+        prefix: &str,
+        deadline: Instant,
+        cancel: &AtomicBool,
+    ) -> Result<(), Error> {
+        let prompt = CString::new(prompt).map_err(|_| Error::Input)?;
+        let prefix = CString::new(prefix).map_err(|_| Error::Input)?;
+        let mut stop = Stop { cancel, deadline };
+        let ok = unsafe {
+            iris_warm(
+                self.ptr.as_ptr(),
+                prompt.as_ptr(),
+                prefix.as_ptr(),
+                abort,
+                (&raw mut stop).cast(),
+            )
+        };
+        if ok {
+            self.last = Instant::now();
+            Ok(())
+        } else {
+            Err(Error::Decode)
+        }
+    }
+}

@@ -27,3 +27,10 @@ All paths below are under android-core-rust/crates. Tests are colocated with the
 | Four model pins and disk, HTTP resume and integrity policy | iris-models/src/lib.rs | tiers_and_metadata, invalid_bytes_cannot_replace |
 | Explicit private endpoint | iris-openai-local/src/lib.rs | opt_in |
 | Local CPU and Vulkan, prefix caching and stream decoding | iris-inference/bridge.cpp and src/lib.rs | split_utf8. Live measurements pending. |
+
+| Native boundary | Implementation in android-core-rust/crates/iris-uniffi/src/lib.rs | Verification |
+|---|---|---|
+| hello, configure, load, unload, delete | catalog, tones, recommend, Runtime.state, thermal, idle, load, unload and delete | external_data_is_fallible, unload_is_idempotent |
+| check, cancel, prewarm, selftest | Runtime.check, cancel, prewarm, selftest and stats | examples/live.rs checks real Tiny through Runtime |
+| partial_delta and terminal events | Listener.token and reset carry provisional UTF-8 updates. A complete Answer or typed IrisError terminates the request. | split_utf8 and live host test |
+| Private state | Store.open, put and list | vault_crosses_binding_boundary |

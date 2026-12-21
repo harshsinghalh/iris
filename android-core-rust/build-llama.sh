@@ -31,5 +31,6 @@ for abi in "${@:-host}"; do
         esac
     fi
     cmake -G Ninja -S "$deps/llama" -B "$dir" "${options[@]}"
+    if [[ "$abi" == arm64-v8a ]]; then python3 kleidi-precision.py "$dir"; fi
     cmake --build "$dir" --target llama -j "${JOBS:-4}"
 done
