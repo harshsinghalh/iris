@@ -19,6 +19,6 @@ kotlin.compilerOptions {
 dependencies {
     implementation libs.core
     implementation libs.coroutines
-    implementation libs.immutable
+    api libs.immutable
     testImplementation libs.junit
 }

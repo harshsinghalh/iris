@@ -14,3 +14,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = 'Iris'
 include ':app', ':core:designsystem', ':core:engine-bridge', ':core:work'
+include ':core:textbridge', ':core:overlay'

@@ -37,4 +37,7 @@ dependencies {
     implementation project(':core:engine-bridge')
     implementation project(':core:designsystem')
     implementation project(':core:work')
+    implementation project(':core:textbridge')
+    implementation project(':core:overlay')
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.9.4'
 }

@@ -41,3 +41,7 @@ ADB listed no attached device. Hardware performance, acceleration, UI and releas
 - `./gradlew :app:clean :app:assembleFossDebug :app:assembleStandardDebug :core:testDebugUnitTest detekt ktlintCheck stabilityCheck --continue --warning-mode all` completed successfully in 2m 53s. 187 tasks, 94 executed, 93 up to date. Eight tests passed with zero failures and zero skipped. Four Compose reports passed the stability check. No Detekt or ktlint findings.
 - `python verify-package.py` verified 20 libraries in each APK including both ABIs, plus six original TTFs and six matching license files. No GGUF or key file was packaged. `apksigner verify --verbose` showed one debug signer and v2 verification on both APKs. `zipalign -c -P 16 4` passed on both. The repeatable command is `bash android/verify.sh`.
 - These are debug packaging checks. No signed production release, published artifact or device result exists. The private patch restored byte-for-byte into a separate checkout using `git am --keep-cr`.
+
+## 2026-12-21 · Phase 3 reconstruction
+
+Restored the saved branch at a1eb43d with git am --keep-cr --committer-date-is-author-date, then compared every archived source and generated file. Zero differences. Reconstructed the text bridge, ReviewSession and the integration tests lost after the previous checkpoint. The original frozen-read test measured 354 ms against a 250 ms ceiling. A separate deadline timer now measures from entry and reserves time for coroutine dispatch. The assertion still requires at most 250 ms. The complete phase gate has not run yet.
