@@ -9,3 +9,4 @@ apply from: rootProject.file('compose.gradle')
 dependencies {
     implementation project(':core:designsystem')
 }
+apply from: rootProject.file('compose-test.gradle')

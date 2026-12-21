@@ -1,5 +1,6 @@
 """Require JUnit evidence from both app variants, each tested library and the UI suite."""
 from pathlib import Path
+import re
 from xml.etree import ElementTree as ET
 
 
@@ -20,6 +21,26 @@ def results(directory: Path):
             yield (suite.get("name"), case.get("name"))
 
 
+def verified_cases(directory):
+    cases = list(results(directory))
+    root = directory.parents[2] / "src/test"
+    # Android libraries use JUnit 4, Jupiter or both. A missing engine must fail the gate.
+    declared = set()
+    for source in root.rglob("*.kt"):
+        code = source.read_text()
+        package = re.search(r"^package ([\w.]+)", code, re.M)
+        methods = re.findall(r"@Test\s+(?:@[^\n]*\n\s+)*fun\s+(\w+)", code)
+        if methods:
+            owner = f"{package[1]}.{source.stem}"
+            declared.update((owner, method) for method in methods)
+    observed = {(owner, method.removesuffix("()")) for owner, method in cases}
+    if declared - observed:
+        raise SystemExit(f"Test methods missing from reports: {sorted(declared - observed)}")
+    if len(observed) != len(cases):
+        raise SystemExit(f"Duplicate test executions in {directory}")
+    return cases
+
+
 def main():
     roots = []
     for kind in ("core", "feature"):
@@ -28,9 +49,9 @@ def main():
                 roots.append(module.parents[1] / "build/test-results/testDebugUnitTest")
     if not roots:
         raise SystemExit("No test source sets found")
-    shared = [case for root in roots for case in results(root)]
+    shared = [case for root in roots for case in verified_cases(root)]
     variants = [
-        list(results(Path(f"app/build/test-results/test{flavor}DebugUnitTest")))
+        verified_cases(Path(f"app/build/test-results/test{flavor}DebugUnitTest"))
         for flavor in ("Foss", "Standard")
     ]
     if sorted(variants[0]) != sorted(variants[1]):

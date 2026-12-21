@@ -7,6 +7,7 @@ device=(adb -s "$serial")
 test "$("${device[@]}" get-state)" = device
 test "$("${device[@]}" shell getprop ro.build.version.sdk | tr -d '\r')" -ge 31
 test "$("${device[@]}" shell getprop ro.kernel.qemu | tr -d '\r')" != 1
+test "$("${device[@]}" shell getprop ro.product.cpu.abi | tr -d '\r')" = arm64-v8a
 pkg=app.iris.android.benchmark
 runner=app.iris.benchmark.tests
 out="$PWD/app/build/verification"

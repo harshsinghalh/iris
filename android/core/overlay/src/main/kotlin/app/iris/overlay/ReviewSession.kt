@@ -81,6 +81,7 @@ class ReviewSession(
                 state.value = current.copy(text = current.text.copy(choices = next))
             }
             Action.Copy, Action.Replace -> if (current.ready) {
+                if (event == Action.Replace && !current.editable) return
                 answer?.let { result -> start { deliver(result, false, event == Action.Copy) } }
             }
             Action.Undo -> if (current.undo) {

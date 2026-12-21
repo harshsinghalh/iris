@@ -2,6 +2,7 @@ package app.iris.settings
 
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.PredictiveBackHandler
+import androidx.activity.compose.ReportDrawnWhen
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -90,6 +91,7 @@ sealed interface UiEvent {
 fun ComponentActivity.showIris(updates: StateFlow<Home>, send: (UiEvent) -> Unit) {
     setContent {
         val state by updates.collectAsState()
+        ReportDrawnWhen { state.ready }
         val press = Press.entries.firstOrNull { it.name == state.preferences.theme }
         IrisTheme(press) { Notebook(state, send) }
     }

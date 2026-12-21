@@ -24,3 +24,13 @@ dist/
 
 # llama.cpp built or fetched from scripts/llama/PIN (scripts/llama/build-stripped.sh)
 Vendor/llama.cpp/
+
+# Android weights, signing credentials and local signing properties
+*.gguf
+*.gguf.part
+*.jks
+*.keystore
+*.p12
+*.pfx
+keystore.properties
+signing.properties

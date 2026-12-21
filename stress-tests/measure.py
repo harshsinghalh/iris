@@ -33,10 +33,18 @@ def check(records):
         name = row["name"]
         require(name in SCENARIOS and name not in results, f"Unexpected or repeated scenario {name}")
         if name == "coldStart":
-            samples = [number(x) for x in row["metrics"]["timeToInitialDisplayMs"]["runs"]]
-            require(len(samples) == ITERATIONS, "Incomplete cold startup data")
-            require(0 < min(samples) and max(samples) < STARTUP_MS, f"Cold startup {max(samples)} ms")
-            results[name] = {"worstTTIDms": max(samples), "samples": len(samples)}
+            times = {}
+            for stage in ("Initial", "Full"):
+                metric = f"timeTo{stage}DisplayMs"
+                samples = [number(x) for x in row["metrics"].get(metric, {}).get("runs", [])]
+                require(len(samples) == ITERATIONS, f"Incomplete {metric} data")
+                require(0 < min(samples) and max(samples) < STARTUP_MS,
+                        f"{metric} reached {max(samples)} ms")
+                times[stage] = samples
+            require(all(visible <= ready for visible, ready in zip(times["Initial"], times["Full"])),
+                    "Full display reported before initial display")
+            results[name] = {"worstTTIDms": max(times["Initial"]), "worstTTFDms": max(times["Full"]),
+                             "samples": ITERATIONS}
         else:
             runs = row["sampledMetrics"]["frameDurationCpuMs"]["runs"]
             require(len(runs) == ITERATIONS and all(runs), f"{name} missing iterations")

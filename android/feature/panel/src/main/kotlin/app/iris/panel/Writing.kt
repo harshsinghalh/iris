@@ -48,12 +48,13 @@ private fun shortcut(
     run: (String) -> Unit,
     action: (Action, String) -> Unit
 ): Boolean {
-    if (key.type != KeyEventType.KeyDown) return false
+    if (key.type != KeyEventType.KeyDown || state.review?.busy == true) return false
     val review = state.review
     val mode = review?.modes?.keys?.elementAtOrNull(digits.indexOf(key.key))
     return when {
         trigger(key) && state.draft.isNotBlank() -> run("fix")
-        key.key == Key.Enter && review?.ready == true -> action(Action.Replace, "")
+        key.key == Key.Enter && review?.ready == true && review.editable ->
+            action(Action.Replace, "")
         key.key == Key.Escape && review != null -> action(Action.Close, "")
         key.key == Key.Z && key.isCtrlPressed && review?.undo == true -> action(Action.Undo, "")
         mode != null && review?.undo == false -> action(Action.Mode, mode)

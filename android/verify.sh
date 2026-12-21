@@ -1,8 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
-./gradlew :app:assembleFossDebug :app:assembleStandardDebug :core:testDebugUnitTest :feature:testDebugUnitTest :app:testFossDebugUnitTest :app:testStandardDebugUnitTest detekt ktlintCheck stabilityCheck --warning-mode all
+./gradlew :app:assembleFossDebug :app:assembleStandardDebug :app:assembleFossDebugAndroidTest \
+    :baselineprofile:assembleBenchmark :app:compileFossBenchmarkKotlin \
+    :core:testDebugUnitTest :feature:testDebugUnitTest :app:testFossDebugUnitTest \
+    :app:testStandardDebugUnitTest detekt ktlintCheck stabilityCheck --warning-mode all
 python3 verify-tests.py
+python3 verify-snapshots.py
+python3 -m unittest discover -s ../stress-tests -p 'test_*.py'
 python3 verify-package.py
 tools="${ANDROID_HOME:?Set ANDROID_HOME}/build-tools/35.0.0"
 for flavor in foss standard; do

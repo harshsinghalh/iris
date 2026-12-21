@@ -88,13 +88,33 @@ def verify_signature(apk, expected):
                 f"Missing {scheme} signature on {apk.name}")
 
 
-def verify_flavor(flavor, certificate):
+def check_merged_profiles(flavor):
+    # Profiles supplied only by dependencies cannot count as application coverage.
+    base = APP / "build/intermediates"
+    for kind, name in (("merged_art_profile", "baseline-prof.txt"),
+                       ("merged_startup_profile", "startup-prof.txt"),
+                       ("combined_art_profile", "baseline-prof.txt")):
+        directory = base / kind / f"{flavor}Release"
+        paths = list(directory.rglob(name))
+        require(len(paths) == 1, f"Expected one {kind} for {flavor}")
+        rules = paths[0].read_text().splitlines()
+        require(any(re.match(r"^[HSP]*Lapp/iris/(MainActivity|IrisApplication);", rule)
+                    for rule in rules), f"No Iris startup class in {kind} for {flavor}")
+
+
+def verify_flavor(flavor, certificate, tag=None):
     mapping = OUT / "mapping" / f"{flavor}Release" / "mapping.txt"
     require(mapping.exists() and "# compiler: R8" in mapping.read_text(), "Missing R8 map")
     folder = OUT / "apk" / flavor / "release"
     meta = json.loads((folder / "output-metadata.json").read_text())
+    require(meta["applicationId"] == "app.iris.android" and
+            meta["variantName"] == f"{flavor}Release", "Wrong release variant")
+    if certificate:
+        check_merged_profiles(flavor)
     outputs = {}
     for variant in meta["elements"]:
+        if tag:
+            require(tag == f"v{variant['versionName']}-android", "Tag does not match APK version")
         filters = [f["value"] for f in variant["filters"] if f["filterType"] == "ABI"]
         kind = filters[0] if filters else "universal"
         require(kind in ABIS | {"universal"} and kind not in outputs, f"Unexpected split {kind}")
@@ -113,6 +133,7 @@ def main():
     flags = argparse.ArgumentParser()
     flags.add_argument("--inspect", action="store_true",
                        help="Allow unsigned structural checks, never stage files")
+    flags.add_argument("--tag", help="Require the release tag to match every APK version")
     args = flags.parse_args()
     certificate = None
     if not args.inspect:
@@ -122,7 +143,7 @@ def main():
             paths = list((APP / "src/main").rglob(name))
             require(any("Lapp/iris/" in path.read_text() for path in paths),
                     f"Device-generated Iris {name} required")
-    releases = {name: verify_flavor(name, certificate) for name in ("foss", "standard")}
+    releases = {name: verify_flavor(name, certificate, args.tag) for name in ("foss", "standard")}
     if args.inspect:
         print("Structural inspection only. No production certificate or device profile attested.")
         return

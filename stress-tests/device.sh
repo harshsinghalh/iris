@@ -7,6 +7,8 @@ test -r "$model"
 serial=${ANDROID_SERIAL:?Set ANDROID_SERIAL to a dedicated adb test device}
 adb_target=(adb -s "$serial")
 test "$("${adb_target[@]}" get-state)" = device
+test "$("${adb_target[@]}" shell getprop ro.kernel.qemu | tr -d '\r')" != 1
+test "$("${adb_target[@]}" shell getprop ro.product.cpu.abi | tr -d '\r')" = arm64-v8a
 read -r filename expected < <(python3 - <<'PY'
 import json
 from pathlib import Path
@@ -35,8 +37,8 @@ else
   [[ "$current" == "$expected" ]] || { echo 'Test transfer failed' >&2; exit 1; }
   "${adb_target[@]}" shell "run-as $pkg mv $dest.test-upload $dest"
 fi
-out=android/app/build/verification
-mkdir -p "$out"
+mkdir -p android/app/build/verification
+out=$(mktemp -d android/app/build/verification/device.XXXXXX)
 "${adb_target[@]}" shell am instrument -w -r -e class app.iris.LiveModelTest \
   "$pkg.test/androidx.test.runner.AndroidJUnitRunner" | tee "$out/inference.log"
 grep -Eq 'OK \(2 tests\)' "$out/inference.log"
@@ -44,4 +46,4 @@ if grep -Eq 'FAILURES!!!|INSTRUMENTATION_FAILED|Process crashed|Error in' "$out/
 "${adb_target[@]}" shell am instrument -w -r -e class app.iris.DeviceTraversalTest \
   "$pkg.test/androidx.test.runner.AndroidJUnitRunner" | tee "$out/traversal.log"
 grep -Eq 'OK \(1 test(s)?\)' "$out/traversal.log"
-if grep -Eq 'FAILURES!!!|INSTRUMENTATION_FAILED|Process crashed|Error in' "$out/traversal.log"; then exit 1; fi
+python3 stress-tests/device_results.py "$out" | tee "$out/measurements.json"

@@ -1,6 +1,9 @@
 """Check exact screen coverage and dimensions in addition to Roborazzi pixel comparisons."""
+from collections import Counter
 from pathlib import Path
+import re
 import struct
+from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent / "feature/settings/src/test/snapshots"
 CONFIGS = {
@@ -24,5 +27,19 @@ def verify(root):
     print(f"Verified {len(expected)} reference images in {len(CONFIGS)} screen configurations")
 
 
+def comparisons(report):
+    log = ET.parse(report).findtext("system-out", "")
+    matches = re.findall(
+        r"Roborazzi: (\w+)\.png .*?pixelDifferences=0, pixelCount=\d+, "
+        r"width=(\d+), height=(\d+)\) changed:false", log)
+    actual = Counter((name, int(width), int(height)) for name, width, height in matches)
+    expected = Counter((screen, *size) for size in CONFIGS.values() for screen in SCREENS)
+    if actual != expected:
+        raise ValueError(f"Missing exact Roborazzi comparisons: {expected - actual}")
+    print(f"Verified {len(matches)} pixel comparisons with zero differing pixels")
+
+
 if __name__ == "__main__":
     verify(ROOT)
+    module = ROOT.parents[2]
+    comparisons(module / "build/test-results/testDebugUnitTest/TEST-app.iris.settings.VisualMatrixTest.xml")

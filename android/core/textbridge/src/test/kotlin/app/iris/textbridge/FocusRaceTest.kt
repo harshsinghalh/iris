@@ -5,6 +5,7 @@ import android.view.accessibility.AccessibilityNodeInfo
 import androidx.test.core.app.ApplicationProvider
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicReference
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.async
 import kotlinx.coroutines.runBlocking
@@ -69,6 +70,40 @@ class FocusRaceTest {
             field.invalidate()
             wait.countDown()
             assertNull(delayed.await())
+            assertTrue(shadowOf(node).performedActions.isEmpty())
+        }
+    }
+
+    @Test fun cancelledReplacementSurvivesAnUninterruptibleEditor() = runBlocking {
+        val reading = CountDownLatch(1)
+        val resume = CountDownLatch(1)
+        val worker = AtomicReference<Thread>()
+        var pause = false
+        FocusedField(context, {
+            if (pause) {
+                worker.set(Thread.currentThread())
+                reading.countDown()
+                try {
+                    resume.await(1, TimeUnit.SECONDS)
+                } catch (_: InterruptedException) {
+                    // Binder can still deliver a snapshot after cancellation.
+                    Thread.currentThread().interrupt()
+                }
+            }
+            emptySet()
+        }, { node }).use { field ->
+            val source = checkNotNull(field.read())
+            pause = true
+            val delivery = async(start = CoroutineStart.UNDISPATCHED) {
+                field.replace(source, "hi")
+            }
+            assertTrue(reading.await(1, TimeUnit.SECONDS))
+            delivery.cancel()
+            resume.countDown()
+            delivery.join()
+            val thread = checkNotNull(worker.get())
+            thread.join(TimeUnit.SECONDS.toMillis(1))
+            assertFalse(thread.isAlive)
             assertTrue(shadowOf(node).performedActions.isEmpty())
         }
     }

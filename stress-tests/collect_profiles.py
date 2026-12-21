@@ -4,7 +4,7 @@ import re
 import sys
 
 root = Path(__file__).resolve().parents[1]
-dest = root / "android/app/src/main"
+dest = root / "android/app/src/main/baselineProfiles"
 rules = re.compile(r"^[HSP]*L[^;]+;(?:->.*)?$")
 tests = ("startup", "writing", "lists")
 
@@ -31,6 +31,7 @@ def collect(directory):
 
 if __name__ == "__main__":
     for profile, lines in collect(Path(sys.argv[1])).items():
+        dest.mkdir(parents=True, exist_ok=True)
         path = dest / f"{profile}-prof.txt"
         path.write_text("\n".join(lines) + "\n")
         print(profile, len(lines), "rules")

@@ -69,3 +69,13 @@ All paths below are under android-core-rust/crates. Tests are colocated with the
 | Privacy | feature/settings Preferences and app Privacy | Explicit local IP opt-in applies only to standalone Playground. System integration uses the on-device writer. Airplane-mode test measures app UID traffic, including concurrent downloads, and checks a real model answer. |
 
 Android feature verification uses `android/verify.sh` and `android/verify-tests.py`. NotebookTest runs six Compose cases under SDK 35 Robolectric. ImportTest checks malformed model headers and the numeric private-endpoint policy in both variants. CpuPolicyTest covers thermal and power preference interaction. SetupTest enforces the installed-model requirement before practice. These local checks are separate from the release measurement matrix.
+
+## Android release verification
+
+| Requirement | Implementation and evidence | Remaining work |
+|---|---|---|
+| Visual regression | VisualMatrixTest and verify-snapshots.py cover six screens in Paper, dark, OLED, Arabic RTL at 200%, 840 dp fold and 1280 dp desktop. Each of 36 pixel comparisons must report zero differences. | Local comparison passed. Physical display and TalkBack checks are separate. |
+| Focus and privacy | FocusStressTest, PrivacyFlowTest and the Android node tests run under JUnit Platform with Jupiter and Vintage. Verify every declared test in the XML reports. | Repeat the full suite after changing the cancellation guard. |
+| On-device inference and endurance | LiveModelTest, DeviceTraversalTest, device.sh and device_results.py require hash-verified Tiny, streaming, eviction, RSS reduction, reload, 1,000 rewrites, no descriptor growth, StrictMode, leaks and accessibility checks. | Signed debug test harness compiled. No device results yet. |
+| Profiles and latency | ProfileGenerator, PerformanceTest, benchmark.sh, collect_profiles.py and measure.py exercise cold launch, streaming and two lists with 1,000 seeded entries. Require TTID and full display below 350 ms, P95 below 6.5 ms, P99 below 8.33 ms and zero frozen frames. | Collect and measure on a dedicated phone. |
+| APK distribution | release_check.py verifies both flavors and three splits, including R8, original native bytes, assets, alignment, actual merged profiles, v2/v3 signatures and the certificate pin. android-ci-release.yml separates building, device checks, signing and publication. | Unsigned inspection passed. App profiles, signing and connector publication remain open. |

@@ -2,7 +2,6 @@ package app.iris
 
 import android.content.Context
 import android.os.StrictMode
-import android.util.Log
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.accessibility.enableAccessibilityChecks
@@ -120,7 +119,13 @@ class DeviceTraversalTest {
             }
             AccessibilityChecks.disable()
         }
-        Log.i("IrisVerification", "frames=$frames janky=$jank frozen=$frozen")
+        evidence(
+            "traversal",
+            "frames" to frames.get(),
+            "jank" to jank.get(),
+            "frozen" to frozen.get(),
+            "violations" to violations.size
+        )
         assertTrue("No frame measurements", frames.get() > 0)
         assertEquals(0, frozen.get())
         assertTrue("Main-thread violations $violations", violations.isEmpty())

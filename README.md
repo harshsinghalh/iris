@@ -198,3 +198,32 @@ The last command requires a connected development device. The standard distribut
 - Protected words and settings use an encrypted database in private storage. Word exports are ordinary unencrypted JSON at the chosen document location. Delete the export when it is no longer needed.
 
 Android retains the upstream MIT attribution and bundles the original SIL Open Font License notices under `android/app/src/main/assets/licenses`.
+
+### Android verification and release
+
+Run `bash android/verify.sh` from the repository root. It checks both debug distributions, builds the Android test and benchmark runners, runs the JVM and Robolectric suites, checks Compose stability and Kotlin style, and inspects the packaged libraries, font licenses, signing and alignment. The screenshot check requires 36 exact matches across six configurations. For an intentional UI change, review the changed screens before updating references in `android/feature/settings/src/test/snapshots`. To regenerate them, run the following inside `android` and then return to verification mode.
+
+```bash
+./gradlew -PirisRecordScreens=true :feature:settings:testDebugUnitTest --tests app.iris.settings.VisualMatrixTest
+bash verify.sh
+```
+
+From the repository root, use a dedicated, unlocked physical ARM64 Android 12 or newer test phone with a stable debug signer. Configure `ANDROID_SERIAL` for that device and `IRIS_TINY_GGUF` for a local copy of the Tiny file pinned in `parity-fixtures/models.json`. Do not use a personal installation. These tests install debug and benchmark packages and seed test data. The separate benchmark app needs network access for its first pinned Tiny download.
+
+```bash
+bash stress-tests/device.sh "$IRIS_TINY_GGUF"
+bash stress-tests/benchmark.sh
+```
+
+The device runner verifies the model before and after transfer. It checks streamed inference, automatic idle eviction after five minutes, reload after memory pressure, 1,000 rewrites, accessibility, StrictMode, JankStats and leaks. The benchmark runner collects startup, writing and list profiles in a separate package. It rebuilds with R8, requires the collected profile and checks every cold start and all recorded frames. Inspect the raw logs and numeric reports under `android/app/build/verification`. The generated profile inputs belong in `android/app/src/main/baselineProfiles`.
+
+For a local structural check, run these commands in `android`. This works without signing credentials and never stages an APK.
+
+```bash
+./gradlew :app:assembleFossRelease :app:assembleStandardRelease
+python3 release_check.py --inspect
+```
+
+For a verified release, supply the absolute keystore path through `IRIS_KEYSTORE`. Provide `IRIS_STORE_PASSWORD`, `IRIS_KEY_ALIAS` and `IRIS_KEY_PASSWORD` through a secret store. Pin the production certificate fingerprint in `IRIS_CERT_SHA256`. After all test tiers pass, rebuild both release distributions and run `python3 release_check.py --tag v1.0.0-android` with the tag matching the current version. It checks all six packages, the merged application profiles and v2/v3 signatures, then stages the FOSS ARM64 APK, universal APK and `SHA256SUMS.txt` in a new `android/app/build/outputs/iris-release` directory. Keep signing material and model files outside Git.
+
+The [Android workflow](.github/workflows/android-ci-release.yml) rebuilds native libraries, tests Android and inspects release APKs on every push. Only version tags matching `v*-android` in `harshsinghalh/iris` enter the device and release jobs. Protect those tags and the `iris-device` and `iris-signing` environments. Provide an isolated Linux x64 runner labeled `iris-android` with the Android build tools, JDK 21, adb, the device and the two device variables above. The signing environment uses `IRIS_KEYSTORE_B64` for the base64-encoded keystore, the three signing secrets above, and the certificate fingerprint as an environment variable. Only the final publication job has repository write access. It checks the tag commit, publishes the three assets and verifies each downloaded APK against the manifest.

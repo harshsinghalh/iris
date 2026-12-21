@@ -2,7 +2,6 @@ package app.iris
 
 import android.app.Application
 import android.os.SystemClock
-import android.util.Log
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import app.iris.enginebridge.Event
@@ -30,7 +29,7 @@ private const val SETTLE_MS = 1000L
 private const val CRITICAL_MEMORY = 80
 private const val ORIGINAL = "She go to school every day with @Iris."
 private const val EXPECTED = "She goes to school every day with @Iris."
-private const val TAG = "IrisVerification"
+private const val IDLE_MINIMUM = 299000L
 
 private fun rss(): Long = File("/proc/self/status").useLines { lines ->
     lines.first { it.startsWith("VmRSS:") }.split(Regex("\\s+"))[1].toLong()
@@ -83,7 +82,8 @@ class LiveModelTest {
         val idle = SystemClock.elapsedRealtime() - start
         val empty = rss()
         assertTrue("No RSS drop after idle", empty < loaded)
-        Log.i(TAG, "idleMs=$idle loadedKiB=$loaded unloadedKiB=$empty")
+        assertTrue("Engine evicted before its idle deadline", idle >= IDLE_MINIMUM)
+        evidence("eviction", "idleMs" to idle, "loadedKiB" to loaded, "unloadedKiB" to empty)
         engine.load(model, false)
         assertEquals(EXPECTED, engine.correction(ORIGINAL))
         instrumentation.runOnMainSync { context.onTrimMemory(CRITICAL_MEMORY) }
@@ -117,7 +117,7 @@ class LiveModelTest {
         settle()
         val drift = rss() - initial
         val growth = handles() - open
-        Log.i(TAG, "cycles=$ROUNDS driftKiB=$drift descriptorGrowth=$growth")
+        evidence("rewrites", "cycles" to ROUNDS, "driftKiB" to drift, "descriptorGrowth" to growth)
         assertTrue("Memory drift of $drift KiB", drift < MAX_DRIFT_KIB)
         assertTrue("File descriptor growth of $growth", growth <= 0)
     }

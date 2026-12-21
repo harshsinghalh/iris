@@ -5,7 +5,6 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.os.Build
 import android.os.Bundle
-import android.os.SystemClock
 import android.view.accessibility.AccessibilityNodeInfo
 import java.io.Closeable
 import java.util.concurrent.atomic.AtomicLong
@@ -60,12 +59,12 @@ private fun AccessibilityNodeInfo.setRange(start: Int, end: Int) {
     performAction(AccessibilityNodeInfo.ACTION_SET_SELECTION, args)
 }
 
-private fun AccessibilityNodeInfo.overwrite(desired: Selection): Boolean {
+private fun AccessibilityNodeInfo.overwrite(desired: Selection, valid: () -> Boolean): Boolean {
     val args = Bundle().apply {
         putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, desired.text)
     }
-    val result = performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, args)
-    if (result && desired.start >= 0 && desired.end >= desired.start) {
+    val result = valid() && performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, args)
+    if (result && desired.start >= 0 && desired.end >= desired.start && valid()) {
         setRange(desired.start, desired.end)
     }
     return result
@@ -98,15 +97,16 @@ class FocusedField internal constructor(
         generation.incrementAndGet()
     }
 
-    private suspend fun <T> inspect(action: (AccessibilityNodeInfo, Long, Long) -> T?): T? {
+    private suspend fun <T> inspect(
+        action: (AccessibilityNodeInfo, Long, () -> Boolean) -> T?
+    ): T? {
         val rev = generation.get()
-        val expires = SystemClock.elapsedRealtime() + IPC_BUDGET_MS
-        return deadline.read {
+        return deadline.read { active ->
+            fun valid() = active() && generation.get() == rev
             val node = input() ?: return@read null
             try {
-                if (!node.refresh()) return@read null
-                if (generation.get() == rev && SystemClock.elapsedRealtime() < expires) {
-                    action(node, rev, expires)
+                if (valid() && node.refresh() && valid()) {
+                    action(node, rev, ::valid)
                 } else {
                     null
                 }
@@ -122,21 +122,19 @@ class FocusedField internal constructor(
             !node.privateField()
     } == true
 
-    private suspend fun <T> focused(action: (AccessibilityNodeInfo, Selection) -> T?): T? =
-        inspect { node, rev, expires ->
-            val snapshot = node.snapshot(rev, blocked()) ?: return@inspect null
-            if (generation.get() != rev || SystemClock.elapsedRealtime() >= expires) {
-                return@inspect null
-            }
-            action(node, snapshot)
-        }
+    private suspend fun <T> focused(
+        action: (AccessibilityNodeInfo, Selection, () -> Boolean) -> T?
+    ): T? = inspect { node, rev, valid ->
+        val snapshot = node.snapshot(rev, blocked()) ?: return@inspect null
+        if (valid()) action(node, snapshot, valid) else null
+    }
 
-    suspend fun read(): Selection? = focused { _, selection -> selection }
+    suspend fun read(): Selection? = focused { _, selection, _ -> selection }
 
     suspend fun replace(source: Selection, value: String): Receipt? {
         val target = source.apply(value)
-        val result = focused { node, current ->
-            if (source.matches(current)) node.overwrite(target) else null
+        val result = focused { node, current, valid ->
+            if (source.matches(current)) node.overwrite(target, valid) else null
         } ?: return null
         val written = result || (source.hasRange && paste(source, value))
         return if (written) Receipt(source, target) else null
@@ -146,8 +144,8 @@ class FocusedField internal constructor(
         withContext(Dispatchers.IO) {
             try {
                 clipboard.paste(value) {
-                    focused { node, current ->
-                        source.matches(current) &&
+                    focused { node, current, valid ->
+                        source.matches(current) && valid() &&
                             node.performAction(AccessibilityNodeInfo.ACTION_PASTE)
                     } == true
                 }
@@ -156,8 +154,8 @@ class FocusedField internal constructor(
             }
         }
 
-    suspend fun undo(receipt: Receipt): Boolean = focused { node, current ->
-        receipt.after.matches(current) && node.overwrite(receipt.before)
+    suspend fun undo(receipt: Receipt): Boolean = focused { node, current, valid ->
+        receipt.after.matches(current) && node.overwrite(receipt.before, valid)
     } == true
 
     override fun close() {

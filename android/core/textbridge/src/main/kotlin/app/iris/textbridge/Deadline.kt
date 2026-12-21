@@ -29,13 +29,14 @@ class Deadline : Closeable {
         prestartCoreThread()
     }
 
-    suspend fun <T> read(operation: () -> T?): T? {
+    suspend fun <T> read(operation: (active: () -> Boolean) -> T?): T? {
         val end = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(IPC_BUDGET_MS)
         return suspendCancellableCoroutine { waiter ->
             val done = AtomicBoolean()
             fun finish(result: T?) {
                 if (done.compareAndSet(false, true)) waiter.resume(result)
             }
+            fun active() = waiter.isActive && !done.get() && System.nanoTime() < end
             val alarm = try {
                 timer.schedule({ finish(null) }, end - System.nanoTime(), TimeUnit.NANOSECONDS)
             } catch (_: RejectedExecutionException) {
@@ -44,7 +45,7 @@ class Deadline : Closeable {
             }
             try {
                 val request = pool.submit {
-                    val result = if (System.nanoTime() < end) safely(operation) else null
+                    val result = if (active()) safely { operation(::active) } else null
                     finish(if (System.nanoTime() < end) result else null)
                     alarm.cancel(false)
                 }

@@ -3,7 +3,9 @@ from measure import check, SCENARIOS
 
 
 def data():
-    start = {"name": "coldStart", "metrics": {"timeToInitialDisplayMs": {"runs": [280] * 10}}}
+    start = {"name": "coldStart", "metrics": {
+        "timeToInitialDisplayMs": {"runs": [280] * 10},
+        "timeToFullDisplayMs": {"runs": [320] * 10}}}
     return [start] + [
         {"name": name, "sampledMetrics": {"frameDurationCpuMs": {
             "runs": [[4.0] * 20 for _ in range(10)]}}}
@@ -20,6 +22,12 @@ class PerformanceGate(unittest.TestCase):
         for value in (-1, float('nan'), float('inf'), 350, 351):
             rows = data()
             rows[0]["metrics"]["timeToInitialDisplayMs"]["runs"][-1] = value
+            self.assertRaises(ValueError, check, rows)
+
+    def test_requires_interactive_first_frame(self):
+        for samples in ([], [320] * 9, [270] * 10, [320] * 9 + [350]):
+            rows = data()
+            rows[0]["metrics"]["timeToFullDisplayMs"]["runs"] = samples
             self.assertRaises(ValueError, check, rows)
 
     def test_one_frozen_frame_is_enough(self):
