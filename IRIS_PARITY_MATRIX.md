@@ -13,3 +13,17 @@ Reference is imaxisXD/iris c7bd197cee89ae1315690ed8188262e576d2806c, also the ba
 | gpui/brain/Sources/IrisBrain/main.swift | One JSON per line. hello, configure, load, unload, delete, check, cancel, prewarm, selftest. check carries id, text, mode, retry, background, glossary, styleRules, looksForeign and partialIntervalMs. partial_delta uses a UTF-8 offset, stream or patch. finished returns mode, original, text, segments, translated, latencyMs, changedWords, keep and verdict. failed is terminal. | Android will use in-process bindings for state, events and cancellation. |
 | gpui/src and Sources/Iris/Resources/Fonts | Desktop paper #FFFCF9, ink #2A1A16, plate #F086B0, pinkText #8E2453, 1 pt strike, 24% black 18 pt blur, 96 pt grain tile at 62%, lifted offset (0.8 + 0.5 active) × lift. | fonts.json checks six fonts plus notices. Android uses the specified mobile color and press values. |
 | GPUI setup, review, Words, Tones, Apps, model and memory, shortcuts, updates | Three onboarding steps, floating and standalone reviews, selection guard, protected vocabulary, per-app defaults and exclusions, models, shortcuts and release channel | Android phase gates 2–5 pending |
+
+## Rust implementation
+
+All paths below are under android-core-rust/crates. Tests are colocated with the implementation unless specified.
+
+| Mapping | Code | Evidence |
+|---|---|---|
+| All desktop masking passes plus u/ names, www, bare paths, emoji, per-term case | iris-protector/src/lib.rs | swift_masks, mobile_extensions, roundtrip |
+| Word diff, changed words, per-hunk acceptance, learned revert | iris-diff/src/lib.rs | swift, selective |
+| All reference prompts, policy and timing | iris-rewriter/src/lib.rs, src/edit.rs | src/tests.rs, edit::tests and GPUI language tests. Android estimates unknown tokens using Hindi-only word membership and a Spanish vocabulary. |
+| Vault for words, learned terms, tones, style, apps, blocked, prefs and opt-in history | iris-storage/src/lib.rs | encrypted_reopen_wrong_key_and_history_policy, corruption_does_not_reset_store |
+| Four model pins and disk, HTTP resume and integrity policy | iris-models/src/lib.rs | tiers_and_metadata, invalid_bytes_cannot_replace |
+| Explicit private endpoint | iris-openai-local/src/lib.rs | opt_in |
+| Local CPU and Vulkan, prefix caching and stream decoding | iris-inference/bridge.cpp and src/lib.rs | split_utf8. Live measurements pending. |
