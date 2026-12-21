@@ -1,0 +1,43 @@
+plugins {
+    alias(libs.plugins.androidtest)
+    alias(libs.plugins.kotlin)
+}
+
+android {
+    namespace = "app.iris.benchmark.tests"
+    compileSdk = 36
+    targetProjectPath = ":app"
+    defaultConfig {
+        minSdk = 31
+        targetSdk = 36
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        missingDimensionStrategy 'distribution', 'foss'
+    }
+    buildTypes {
+        benchmark {
+            debuggable = true
+            signingConfig = signingConfigs.debug
+            matchingFallbacks = ['release']
+        }
+    }
+    experimentalProperties["android.experimental.self-instrumenting"] = true
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+androidComponents {
+    beforeVariants(selector().all()) { builder ->
+        builder.enable = builder.buildType == 'benchmark'
+    }
+}
+kotlin.compilerOptions {
+    jvmTarget.set(rootProject.ext.irisJvmTarget)
+    allWarningsAsErrors.set(true)
+}
+dependencies {
+    implementation 'androidx.benchmark:benchmark-macro-junit4:1.4.1'
+    implementation 'androidx.test:runner:1.7.0'
+    implementation 'androidx.test.ext:junit:1.3.0'
+    implementation 'androidx.test.uiautomator:uiautomator:2.3.0'
+}

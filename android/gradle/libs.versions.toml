@@ -22,6 +22,7 @@ compiler = {module="com.google.dagger:hilt-compiler",version.ref="hilt"}
 work = {module="androidx.work:work-runtime-ktx",version.ref="work"}
 junit = {module="junit:junit",version="4.13.2"}
 [plugins]
+androidtest = {id="com.android.test",version.ref="agp"}
 app = { id="com.android.application", version.ref="agp" }
 library = { id="com.android.library", version.ref="agp" }
 kotlin = { id="org.jetbrains.kotlin.android", version.ref="kotlin" }

@@ -79,8 +79,8 @@ fun Playground(
             }
         } else {
             Column {
-                Editor(state, change, run)
                 if (review != null) ReviewCard(review, action)
+                Editor(state, change, run)
             }
         }
     }

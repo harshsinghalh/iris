@@ -11,6 +11,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.runComposeUiTest
 import androidx.compose.ui.text.AnnotatedString
@@ -62,8 +64,12 @@ private fun review(translation: Boolean): ReviewState {
         ReviewText("we was in the room", status = "1 word changed", choices = Choices(edits))
     }
     val modes = persistentMapOf(
-        "fix" to "Fix", "professional" to "Professional", "friendly" to "Friendly",
-        "shorter" to "Shorter", "clearer" to "Clearer", "funny" to "Funny"
+        "fix" to "Fix",
+        "professional" to "Professional",
+        "friendly" to "Friendly",
+        "shorter" to "Shorter",
+        "clearer" to "Clearer",
+        "funny" to "Funny"
     )
     return ReviewState(text, modes, editable = true, ready = true)
 }
@@ -90,13 +96,17 @@ private fun Sample(sheet: Sheet, theme: Press, folder: String) {
     val rtl = folder == "arabic"
     val direction = if (rtl) LayoutDirection.Rtl else LayoutDirection.Ltr
     val density = Density(LocalDensity.current.density, fontScale = if (rtl) 2f else 1f)
-    CompositionLocalProvider(LocalDensity provides density, LocalLayoutDirection provides direction) {
+    CompositionLocalProvider(
+        LocalDensity provides density,
+        LocalLayoutDirection provides direction
+    ) {
         IrisTheme(theme) {
-            if (sheet == Sheet.Review) {
+            val compact = folder != "fold" && folder != "desktop"
+            if (sheet == Sheet.Review || (compact && sheet == Sheet.Translation)) {
                 Box(
                     Modifier.fillMaxSize().paperTexture(LocalPress.current),
                     contentAlignment = Alignment.BottomCenter
-                ) { ReviewCard(review(false)) { _, _ -> } }
+                ) { ReviewCard(review(sheet == Sheet.Translation)) { _, _ -> } }
             } else {
                 val gap = if (folder == "fold") HINGE else 0
                 Notebook(fixture(sheet, gap)) {}
@@ -117,6 +127,10 @@ class VisualMatrixTest {
         for (sheet in Sheet.entries) {
             runOnIdle { current.value = sheet }
             waitForIdle()
+            if (sheet == Sheet.Translation) {
+                onNodeWithText("I met @Asha yesterday.").assertIsDisplayed()
+            }
+            if (sheet == Sheet.Review) onNodeWithText("1 word changed").assertIsDisplayed()
             onRoot().captureRoboImage(File(root, "${sheet.name}.png").path)
         }
     }

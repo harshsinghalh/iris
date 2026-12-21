@@ -16,3 +16,4 @@ tasks.withType(Test).configureEach {
     }
     maxHeapSize = '640m'
 }
+apply from: rootProject.file('junit-platform.gradle')

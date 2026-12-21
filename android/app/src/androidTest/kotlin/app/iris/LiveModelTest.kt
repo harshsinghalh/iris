@@ -123,7 +123,6 @@ class LiveModelTest {
     }
 
     private suspend fun settle() {
-        Runtime.getRuntime().gc()
         delay(SETTLE_MS)
     }
 }

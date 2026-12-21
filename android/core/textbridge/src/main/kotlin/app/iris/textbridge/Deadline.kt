@@ -36,12 +36,13 @@ class Deadline : Closeable {
             fun finish(result: T?) {
                 if (done.compareAndSet(false, true)) waiter.resume(result)
             }
+            val alarm = try {
+                timer.schedule({ finish(null) }, end - System.nanoTime(), TimeUnit.NANOSECONDS)
+            } catch (_: RejectedExecutionException) {
+                finish(null)
+                return@suspendCancellableCoroutine
+            }
             try {
-                val alarm = timer.schedule(
-                    { finish(null) },
-                    end - System.nanoTime(),
-                    TimeUnit.NANOSECONDS
-                )
                 val request = pool.submit {
                     val result = if (System.nanoTime() < end) safely(operation) else null
                     finish(if (System.nanoTime() < end) result else null)
@@ -53,6 +54,7 @@ class Deadline : Closeable {
                     alarm.cancel(false)
                 }
             } catch (_: RejectedExecutionException) {
+                alarm.cancel(false)
                 finish(null)
             }
         }

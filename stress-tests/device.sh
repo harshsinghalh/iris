@@ -41,3 +41,7 @@ mkdir -p "$out"
   "$pkg.test/androidx.test.runner.AndroidJUnitRunner" | tee "$out/inference.log"
 grep -Eq 'OK \(2 tests\)' "$out/inference.log"
 if grep -Eq 'FAILURES!!!|INSTRUMENTATION_FAILED|Process crashed|Error in' "$out/inference.log"; then exit 1; fi
+"${adb_target[@]}" shell am instrument -w -r -e class app.iris.DeviceTraversalTest \
+  "$pkg.test/androidx.test.runner.AndroidJUnitRunner" | tee "$out/traversal.log"
+grep -Eq 'OK \(1 test(s)?\)' "$out/traversal.log"
+if grep -Eq 'FAILURES!!!|INSTRUMENTATION_FAILED|Process crashed|Error in' "$out/traversal.log"; then exit 1; fi

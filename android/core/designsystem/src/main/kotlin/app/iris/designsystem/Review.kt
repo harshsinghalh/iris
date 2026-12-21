@@ -31,6 +31,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -79,6 +80,7 @@ fun Context.reviewView(updates: StateFlow<ReviewState>, onAction: (Action, Strin
 fun ReviewCard(state: ReviewState, onAction: (Action, String) -> Unit) {
     val palette = LocalPress.current
     val shape = RoundedCornerShape(18.dp)
+    val limit = if (LocalDensity.current.fontScale > 1f) 740.dp else 580.dp
     var open by remember { mutableStateOf(false) }
     val zoom by animateFloatAsState(if (open) 1f else 0f, bloomSpring(), label = "Bloom")
     LaunchedEffect(Unit) { open = true }
@@ -88,16 +90,18 @@ fun ReviewCard(state: ReviewState, onAction: (Action, String) -> Unit) {
                 scaleX = zoom
                 scaleY = zoom
             }
-            .fillMaxWidth().heightIn(max = 580.dp).background(palette.paper.card, shape)
+            .fillMaxWidth().heightIn(max = limit).background(palette.paper.card, shape)
             .border(1.5.dp, palette.ink.primary, shape)
             .verticalScroll(rememberScrollState()).padding(18.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Title("Iris")
         Meter(state.destination, state.started)
-        if (!state.undo && !state.busy) ModeRail(state, onAction)
+        val showModes = !state.undo && !state.busy
+        if (showModes && !state.ready) ModeRail(state, onAction)
         ReviewBody(state.text) { onAction(Action.Toggle, it.toString()) }
         Actions(state, onAction)
+        if (showModes && state.ready) ModeRail(state, onAction)
     }
 }
 
@@ -174,8 +178,8 @@ private fun Actions(state: ReviewState, onAction: (Action, String) -> Unit) {
         } else if (state.ready && !state.busy) {
             if (state.editable) Stamp("Replace") { onAction(Action.Replace, "") }
             Stamp("Copy") { onAction(Action.Copy, "") }
-            TextButton(onClick = { onAction(Action.Retry, state.mode) }) { Text("Regenerate") }
+            InkButton("Regenerate") { onAction(Action.Retry, state.mode) }
         }
-        if (!state.busy) TextButton(onClick = { onAction(Action.Close, "") }) { Text("Close") }
+        if (!state.busy) InkButton("Close") { onAction(Action.Close, "") }
     }
 }

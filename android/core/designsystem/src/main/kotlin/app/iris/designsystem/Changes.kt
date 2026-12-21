@@ -77,6 +77,9 @@ private fun Choices.annotate(ink: Palette, toggle: (Int) -> Unit): AnnotatedStri
                         withStyle(kept) { append(change.before.ifEmpty { "↶" }) }
                     } else {
                         withStyle(removed) { append(change.before) }
+                        if (change.before.isNotEmpty() && change.after.isNotEmpty()) {
+                            append('\u2009')
+                        }
                         withStyle(added) { append(change.after) }
                     }
                 }
