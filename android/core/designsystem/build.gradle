@@ -1,0 +1,8 @@
+plugins {
+    alias(libs.plugins.library)
+    alias(libs.plugins.kotlin)
+    alias(libs.plugins.compose)
+}
+apply from: rootProject.file('common.gradle')
+android { namespace = 'app.iris.designsystem' }
+apply from: rootProject.file('compose.gradle')

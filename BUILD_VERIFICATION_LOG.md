@@ -28,3 +28,9 @@ The initial core commit was 67c33e4. The following checks use all eight crates a
 | Already correct | 680 | 1873 | 5 | 2.67 |
 
 ADB listed no attached device. Hardware performance, acceleration, UI and release verification are open. No GitHub push, release or published checksum.
+
+## Phase 2 · Android foundation in progress
+
+- Native gate commit 0f70f86. Checked all six TTFs and six OFL notices against parity-fixtures/fonts.json before copying. Kept their exact bytes.
+- Gradle 8.14.3, Kotlin 2.2.21, JDK 21 with JVM target 17, minSdk 28 and compileSdk 36. Fixed the Kotlin JVM target lookup in the shared Gradle script and updated Groovy property assignments.
+- FOSS compilation reached the app after the three core modules. The first design system report shows five stable classes and three skippable composables. The app and lint gate still need verification.

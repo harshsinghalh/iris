@@ -1,0 +1,46 @@
+plugins {
+    alias(libs.plugins.app) apply false
+    alias(libs.plugins.library) apply false
+    alias(libs.plugins.kotlin) apply false
+    alias(libs.plugins.compose) apply false
+    alias(libs.plugins.hilt) apply false
+    alias(libs.plugins.ksp) apply false
+}
+ext.irisJvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+configurations { style; analysis }
+dependencies {
+    style "com.pinterest.ktlint:ktlint-cli:${libs.versions.ktlint.get()}:all@jar"
+    analysis "io.gitlab.arturbosch.detekt:detekt-cli:${libs.versions.detekt.get()}:all@jar"
+}
+def kotlinFiles = fileTree(rootDir).matching { include '**/src/**/*.kt'; exclude '**/build/**' }
+['ktlintCheck':[], 'formatKotlin':['-F']].each { label, options ->
+    tasks.register(label,JavaExec) {
+        classpath = configurations.style
+        mainClass = 'com.pinterest.ktlint.Main'
+        jvmArgs '--add-opens=java.base/java.lang=ALL-UNNAMED'
+        maxHeapSize = '480m'
+        args options + kotlinFiles.files.collect { it.absolutePath }
+    }
+}
+tasks.register('detekt',JavaExec) {
+    classpath = configurations.analysis
+    mainClass = 'io.gitlab.arturbosch.detekt.cli.Main'
+    maxHeapSize = '480m'
+    args '--input',kotlinFiles.files.collect{ it.absolutePath }.join(','),'--build-upon-default-config','--config',file('detekt.yml').absolutePath
+}
+tasks.register('stabilityCheck') {
+    dependsOn ':app:assembleFossDebug', ':app:assembleStandardDebug'
+    doLast {
+        def reports = fileTree(rootDir).matching { include '**/build/compose/**/*-classes.txt','**/build/compose/**/*-composables.txt' }.files
+        if (!reports.any { it.name.endsWith('-composables.txt') }) throw new GradleException("Compose reports missing")
+        def errors = []
+        reports.each { report ->
+            report.eachLine { line ->
+                if (line =~ /^unstable class / || line =~ /^\s+unstable \w+:/ ||
+                    (line.startsWith('restartable ') && !line.contains('skippable'))) errors.add(report.name + " " + line)
+            }
+        }
+        if (!errors.empty) throw new GradleException(errors.join('\n'))
+        println "Verified ${reports.size()} Compose reports"
+    }
+}

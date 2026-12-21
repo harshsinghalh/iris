@@ -1,0 +1,1 @@
+KleidiAI microkernels. Copyright 2024–2026 Arm Limited and/or its affiliates. Apache-2.0. Local changes in kleidi-precision.py make scalar half-to-float promotions explicit.

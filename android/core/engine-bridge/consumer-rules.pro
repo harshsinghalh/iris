@@ -1,0 +1,2 @@
+-keep class app.iris.nativecore.** { *; }
+-keep class com.sun.jna.** { *; }

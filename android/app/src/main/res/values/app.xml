@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Iris</string>
+    <style name="Theme.Iris" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#F6F1E7</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

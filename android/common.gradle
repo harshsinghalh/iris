@@ -1,0 +1,24 @@
+android {
+    compileSdk = 36
+    ndkVersion = '29.0.14206865'
+    defaultConfig {
+        minSdk = 28
+        testInstrumentationRunner = 'androidx.test.runner.AndroidJUnitRunner'
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    testOptions { unitTests.includeAndroidResources = true }
+    lint { abortOnError = true }
+}
+kotlin.compilerOptions {
+    jvmTarget.set(rootProject.ext.irisJvmTarget)
+    allWarningsAsErrors.set(true)
+}
+dependencies {
+    implementation libs.core
+    implementation libs.coroutines
+    implementation libs.immutable
+    testImplementation libs.junit
+}

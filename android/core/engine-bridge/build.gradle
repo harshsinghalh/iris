@@ -1,0 +1,15 @@
+plugins {
+    alias(libs.plugins.library)
+    alias(libs.plugins.kotlin)
+}
+apply from: rootProject.file('common.gradle')
+android { namespace = 'app.iris.enginebridge' }
+android {
+    sourceSets.main.java.srcDir rootProject.file('../android-core-rust/target/android/kotlin')
+    sourceSets.main.jniLibs.srcDir rootProject.file('../android-core-rust/target/android/jniLibs')
+    defaultConfig { consumerProguardFiles 'consumer-rules.pro' }
+}
+dependencies {
+    implementation 'net.java.dev.jna:jna:5.17.0@aar'
+    testImplementation 'org.json:json:20250517'
+}

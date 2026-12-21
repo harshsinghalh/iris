@@ -1,0 +1,10 @@
+plugins {
+    alias(libs.plugins.library)
+    alias(libs.plugins.kotlin)
+}
+apply from: rootProject.file('common.gradle')
+android { namespace = 'app.iris.work' }
+dependencies {
+    implementation project(':core:engine-bridge')
+    api libs.work
+}

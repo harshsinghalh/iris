@@ -1,0 +1,10 @@
+android { buildFeatures { compose = true } }
+composeCompiler {
+    reportsDestination = layout.buildDirectory.dir('compose')
+    metricsDestination = layout.buildDirectory.dir('compose')
+}
+dependencies {
+    implementation platform(libs.bom)
+    implementation libs.foundation
+    implementation libs.material
+}
