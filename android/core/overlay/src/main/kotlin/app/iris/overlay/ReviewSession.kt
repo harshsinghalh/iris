@@ -73,7 +73,13 @@ class ReviewSession(
             }
             Action.Undo -> {
                 job = scope.launch {
-                    if (landing.undo()) landing.close() else status("The field changed. Undo cancelled.")
+                    if (landing.undo()) {
+                        landing.close()
+                    } else {
+                        status(
+                            "The field changed. Undo cancelled."
+                        )
+                    }
                 }
             }
         }
@@ -122,7 +128,8 @@ class ReviewSession(
         val label = if (clean) "Looks good as written" else "On device · $elapsed ms"
         answer = result
         state.value = state.value.copy(
-            text = ReviewText(draft.text, body, label, translation), ready = !clean
+            text = ReviewText(draft.text, body, label, translation),
+            ready = !clean
         )
         if (quick && !clean) commit(result, true) else landing.reveal()
     }

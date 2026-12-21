@@ -59,17 +59,15 @@ data class ReviewState(
 
 enum class Action { Mode, Replace, Copy, Undo, Close, Retry }
 
-fun Context.reviewView(
-    updates: StateFlow<ReviewState>,
-    onAction: (Action, String) -> Unit
-): View = ComposeView(this).apply {
-    setContent {
-        IrisTheme {
-            val state by updates.collectAsState()
-            ReviewCard(state, onAction)
+fun Context.reviewView(updates: StateFlow<ReviewState>, onAction: (Action, String) -> Unit): View =
+    ComposeView(this).apply {
+        setContent {
+            IrisTheme {
+                val state by updates.collectAsState()
+                ReviewCard(state, onAction)
+            }
         }
     }
-}
 
 @Composable
 fun ReviewCard(state: ReviewState, onAction: (Action, String) -> Unit) {
@@ -116,8 +114,11 @@ private fun ModeRail(state: ReviewState, onAction: (Action, String) -> Unit) {
 private fun ReviewBody(text: ReviewText) {
     val palette = LocalPress.current
     Text(
-        text.status, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-        fontFamily = Lettering.mono, color = palette.ink.secondary, fontSize = 13.sp
+        text.status,
+        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+        fontFamily = Lettering.mono,
+        color = palette.ink.secondary,
+        fontSize = 13.sp
     )
     if (text.translation || text.body.isEmpty()) {
         if (text.translation) Text("ORIGINAL", color = palette.plate.cobalt)
@@ -126,8 +127,11 @@ private fun ReviewBody(text: ReviewText) {
     if (text.translation) Text("ENGLISH", color = palette.plate.cobalt)
     if (text.body.isNotEmpty()) {
         Text(
-            text.body, fontFamily = Lettering.mono, fontSize = 17.sp,
-            color = palette.ink.primary, lineHeight = 26.sp
+            text.body,
+            fontFamily = Lettering.mono,
+            fontSize = 17.sp,
+            color = palette.ink.primary,
+            lineHeight = 26.sp
         )
     }
 }

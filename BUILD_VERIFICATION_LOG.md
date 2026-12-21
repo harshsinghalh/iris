@@ -45,3 +45,10 @@ ADB listed no attached device. Hardware performance, acceleration, UI and releas
 ## 2026-12-21 · Phase 3 reconstruction
 
 Restored the saved branch at a1eb43d with git am --keep-cr --committer-date-is-author-date, then compared every archived source and generated file. Zero differences. Reconstructed the text bridge, ReviewSession and the integration tests lost after the previous checkpoint. The original frozen-read test measured 354 ms against a 250 ms ceiling. A separate deadline timer now measures from entry and reserves time for coroutine dispatch. The assertion still requires at most 250 ms. The complete phase gate has not run yet.
+
+## 2026-12-21 · Phase 3 unit and Robolectric gate passed
+
+- Connected both selection actions, the share receiver, tile and optional accessibility service. Rechecked the editor after focus changes and before write or undo. Fixed a missing coroutine import and two Detekt return-count findings. Rebuilt after new controller and test sources arrived during an earlier compilation.
+- Ran `cd android && ./gradlew formatKotlin && bash verify.sh`. Both debug variants assembled. Final Gradle verification completed in 27 s with 254 tasks, including four Compose reports. Detekt and ktlint passed. XML totals were 26 tests, zero errors, failures or skipped cases. Eighteen tests covered the bridge and overlay, including actual AccessibilityNodeInfo calls under Robolectric. The stalled read returned in **206 ms** with the limit unchanged at 250 ms.
+- Both packaged manifests passed the trigger and permission checks. Both debug APKs passed v2 signature checks, 16 KB zip alignment and verification of the packaged native libraries, fonts and licenses.
+- ADB listed no device and this host exposes no KVM. OEM floating windows, real keyboards, hardware acceleration, actual device inference, visual regression, performance, soak tests, release signing and publication remain open. No GitHub changes.

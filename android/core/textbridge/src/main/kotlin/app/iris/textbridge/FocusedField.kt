@@ -2,6 +2,7 @@ package app.iris.textbridge
 
 import android.accessibilityservice.AccessibilityService
 import android.content.ClipboardManager
+import android.content.Context
 import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
@@ -25,7 +26,8 @@ internal fun AccessibilityNodeInfo.privateField(): Boolean {
             addAll(extras.getStringArray(it).orEmpty())
         }
     }
-    return sensitive || Shield.sensitive(inputType, isPassword, hints.filterNotNull().joinToString())
+    return sensitive ||
+        Shield.sensitive(inputType, isPassword, hints.filterNotNull().joinToString())
 }
 
 // Android 13 removed node pooling. Prior releases require explicit recycling.
@@ -43,7 +45,9 @@ internal fun AccessibilityNodeInfo.snapshot(revision: Long, blocked: Set<String>
     val start = textSelectionStart
     val end = textSelectionEnd
     val valid = start >= 0 && end >= start && end <= field.length
-    return if (field.isBlank() || field.length > MAX_FIELD) null else {
+    return if (field.isBlank() || field.length > MAX_FIELD) {
+        null
+    } else {
         Selection(id, field, start, end, isEditable && valid)
     }
 }
@@ -67,35 +71,42 @@ private fun AccessibilityNodeInfo.overwrite(desired: Selection): Boolean {
     return result
 }
 
-class FocusedField(
-    private val service: AccessibilityService,
-    private val blocked: () -> Set<String>
+private fun AccessibilityService.inputNode(): AccessibilityNodeInfo? {
+    val root = rootInActiveWindow ?: return null
+    return try {
+        root.findFocus(AccessibilityNodeInfo.FOCUS_INPUT)
+    } finally {
+        root.releaseNode()
+    }
+}
+
+class FocusedField internal constructor(
+    context: Context,
+    private val blocked: () -> Set<String>,
+    private val input: () -> AccessibilityNodeInfo?
 ) : Closeable {
+    constructor(service: AccessibilityService, blocked: () -> Set<String>) :
+        this(service, blocked, service::inputNode)
+
     private val deadline = Deadline()
     private val generation = AtomicLong()
     private val clipboard by lazy {
-        ClipboardLease(service.getSystemService(ClipboardManager::class.java))
+        ClipboardLease(context.getSystemService(ClipboardManager::class.java))
     }
 
     fun invalidate() {
         generation.incrementAndGet()
     }
 
-    private suspend fun <T> focused(action: (AccessibilityNodeInfo, Selection) -> T?): T? {
+    private suspend fun <T> inspect(action: (AccessibilityNodeInfo, Long, Long) -> T?): T? {
         val rev = generation.get()
         val expires = SystemClock.elapsedRealtime() + IPC_BUDGET_MS
         return deadline.read {
-            val root = service.rootInActiveWindow ?: return@read null
-            val node = try {
-                root.findFocus(AccessibilityNodeInfo.FOCUS_INPUT)
-            } finally {
-                root.releaseNode()
-            } ?: return@read null
+            val node = input() ?: return@read null
             try {
                 if (!node.refresh()) return@read null
-                val captured = node.snapshot(rev, blocked()) ?: return@read null
                 if (generation.get() == rev && SystemClock.elapsedRealtime() < expires) {
-                    action(node, captured)
+                    action(node, rev, expires)
                 } else {
                     null
                 }
@@ -104,6 +115,21 @@ class FocusedField(
             }
         }
     }
+
+    suspend fun canOffer(owner: String): Boolean = inspect { node, _, _ ->
+        node.packageName?.toString() == owner && node.isFocused && node.isVisibleToUser &&
+            node.isEnabled && node.isEditable && !Shield.excluded(owner, blocked()) &&
+            !node.privateField()
+    } == true
+
+    private suspend fun <T> focused(action: (AccessibilityNodeInfo, Selection) -> T?): T? =
+        inspect { node, rev, expires ->
+            val snapshot = node.snapshot(rev, blocked()) ?: return@inspect null
+            if (generation.get() != rev || SystemClock.elapsedRealtime() >= expires) {
+                return@inspect null
+            }
+            action(node, snapshot)
+        }
 
     suspend fun read(): Selection? = focused { _, selection -> selection }
 
@@ -116,17 +142,19 @@ class FocusedField(
         return if (written) Receipt(source, target) else null
     }
 
-    private suspend fun paste(source: Selection, value: String): Boolean = withContext(Dispatchers.IO) {
-        try {
-            clipboard.paste(value) {
-                focused { node, current ->
-                    source.matches(current) && node.performAction(AccessibilityNodeInfo.ACTION_PASTE)
-                } == true
+    private suspend fun paste(source: Selection, value: String): Boolean =
+        withContext(Dispatchers.IO) {
+            try {
+                clipboard.paste(value) {
+                    focused { node, current ->
+                        source.matches(current) &&
+                            node.performAction(AccessibilityNodeInfo.ACTION_PASTE)
+                    } == true
+                }
+            } catch (_: SecurityException) {
+                false
             }
-        } catch (_: SecurityException) {
-            false
         }
-    }
 
     suspend fun undo(receipt: Receipt): Boolean = focused { node, current ->
         receipt.after.matches(current) && node.overwrite(receipt.before)

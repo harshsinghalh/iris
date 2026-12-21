@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -16,7 +17,8 @@ data class Draft(val text: String, val owner: String, val mode: String, val retr
 
 fun defaultTone(owner: String): String = when (owner) {
     "com.whatsapp", "org.telegram.messenger", "com.Slack" -> "friendly"
-    "com.google.android.gm", "com.microsoft.office.outlook", "com.linkedin.android" -> "professional"
+    "com.google.android.gm", "com.microsoft.office.outlook", "com.linkedin.android" ->
+        "professional"
     else -> "fix"
 }
 
@@ -42,7 +44,9 @@ class Writer(
             val mode = defaults.getJSONObject(index)
             result[mode.getString("id")] = mode.getString("label")
         }
-        store.list("tones").forEach { (id, json) -> result[id] = JSONObject(json).getString("label") }
+        store.list("tones").forEach { (id, json) ->
+            result[id] = JSONObject(json).getString("label")
+        }
         result.toPersistentMap()
     }
 

@@ -45,3 +45,14 @@ All paths below are under android-core-rust/crates. Tests are colocated with the
 | ComponentCallbacks2, thermal observer, flow coalescing and idle unload | core/engine-bridge/src/main/kotlin/app/iris/enginebridge/DeviceMonitor.kt and IrisEngine.kt | DevicePolicyTest |
 | Keystore-wrapped SQLCipher key | PrivateStore.kt in the engine bridge | Rust encryption tests and binding tests. Hardware key behavior requires device verification. |
 | Pinned model downloads, foreground service controls and battery constraints | Models.kt and core/work/src/main/kotlin/app/iris/work/ModelWorker.kt, Transfers.kt | TransfersTest checks progress and per-model action isolation |
+
+## Android system editing
+
+| Path | Implementation under android | Verification |
+|---|---|---|
+| Iris Fix and Iris Tone selection actions, sharing | app SelectionActivity and core/textbridge Access. Only a PROCESS_TEXT request explicitly marked editable can return replacement text. | IncomingTest covers both flags, absent flag, shares, wrong types, blank and oversized text. verify-package.py checks the packaged manifests. |
+| Optional input focus observer | app IrisAccessibilityService and core/overlay BridgeController. The service subscribes to focus and window changes. The handle checks field metadata. Text is requested on a gesture. | ShieldTest and FocusRaceTest exercise password variations, app exclusions, sensitive fields, stale focus and refreshed editor actions. |
+| Bounded read and checked write | core/textbridge Deadline, FocusedField and Selection. A revision, package, window, node, resource ID, text and selection must match before replacement or undo. | FocusTest times a stalled call and checks individual mutations. FocusRaceTest interrupts an in-flight read and verifies the absence of actions. |
+| Paste fallback | ClipboardLease scopes a sensitive, tagged clip to selected text only. If Android prevents access to the previous clip, fallback declines the paste. | ClipboardLeaseTest covers failed paste, cancellation, user copying during the lease and an unreadable clipboard. |
+| Draggable flower, tone rail, guarded double-tap, instant undo | core/designsystem Petal and Review, core/overlay WindowHost, ReviewSession and BridgeController. Quick changes use the native Focus.android decision and a second live check. | PositionTest checks edge snapping and available bounds. Cross-OEM keyboard and gesture tests still require Android devices. |
+| Quick Settings | app IrisTile opens Iris when idle and releases a loaded model. | verify-package.py checks the tile binding permission and the accessibility service binding. |

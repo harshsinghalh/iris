@@ -18,7 +18,11 @@ private const val MAX_READERS = 2
 /** A blocked Binder call may ignore interrupts. Only the first completion reaches the caller. */
 class Deadline : Closeable {
     private val pool = ThreadPoolExecutor(
-        0, MAX_READERS, READ_BUDGET_MS, TimeUnit.MILLISECONDS, SynchronousQueue()
+        0,
+        MAX_READERS,
+        READ_BUDGET_MS,
+        TimeUnit.MILLISECONDS,
+        SynchronousQueue()
     )
     private val timer = ScheduledThreadPoolExecutor(1).apply {
         removeOnCancelPolicy = true
@@ -34,7 +38,9 @@ class Deadline : Closeable {
             }
             try {
                 val alarm = timer.schedule(
-                    { finish(null) }, end - System.nanoTime(), TimeUnit.NANOSECONDS
+                    { finish(null) },
+                    end - System.nanoTime(),
+                    TimeUnit.NANOSECONDS
                 )
                 val request = pool.submit {
                     val result = if (System.nanoTime() < end) safely(operation) else null

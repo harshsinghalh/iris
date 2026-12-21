@@ -4,4 +4,11 @@
         <item name="android:windowBackground">#F6F1E7</item>
         <item name="android:windowLightStatusBar">true</item>
     </style>
+    <style name="Theme.Iris.Selection" parent="Theme.Iris">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:backgroundDimAmount">0.24</item>
+    </style>
+    <string name="bridge_description">Shows an optional Iris flower for the focused editor. Tap to review or double-tap to fix. Iris checks the field before reading text and again before making a change. Password fields and excluded apps are blocked.</string>
 </resources>

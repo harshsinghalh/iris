@@ -21,10 +21,13 @@ internal suspend fun formatAnswer(context: Context, result: JSONObject): Annotat
         val night = mask == Configuration.UI_MODE_NIGHT_YES
         val palette = colors(if (night) Press.Dark else Press.Paper)
         val added = SpanStyle(
-            color = palette.plate.pink, background = palette.plate.wash, fontWeight = FontWeight.Bold
+            color = palette.plate.pink,
+            background = palette.plate.wash,
+            fontWeight = FontWeight.Bold
         )
         val removed = SpanStyle(
-            color = palette.plate.strike, textDecoration = TextDecoration.LineThrough
+            color = palette.plate.strike,
+            textDecoration = TextDecoration.LineThrough
         )
         val verdict = result.getJSONObject("verdict")
         if (result.getBoolean("translated")) {

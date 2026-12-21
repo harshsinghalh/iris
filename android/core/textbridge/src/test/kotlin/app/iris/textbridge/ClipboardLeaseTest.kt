@@ -5,6 +5,10 @@ import android.content.ClipDescription
 import android.content.ClipboardManager
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -35,11 +39,27 @@ class ClipboardLeaseTest {
 
     @Test fun externalChangesWin() = runBlocking {
         manager.setPrimaryClip(ClipData.newPlainText("existing", "prior value"))
-        assertTrue(lease.paste("rewrite") {
-            manager.setPrimaryClip(ClipData.newPlainText("user", "copied meanwhile"))
-            true
-        })
+        assertTrue(
+            lease.paste("rewrite") {
+                manager.setPrimaryClip(ClipData.newPlainText("user", "copied meanwhile"))
+                true
+            }
+        )
         assertEquals("copied meanwhile", actual())
+    }
+
+    @Test fun cancellationRestoresOriginalClip() = runBlocking {
+        manager.setPrimaryClip(ClipData.newPlainText("user", "owned before paste"))
+        val started = CompletableDeferred<Unit>()
+        val job = launch {
+            lease.paste("temporary") {
+                started.complete(Unit)
+                awaitCancellation()
+            }
+        }
+        started.await()
+        job.cancelAndJoin()
+        assertEquals("owned before paste", actual())
     }
 
     @Test fun unreadableClipboardRefusesPaste() = runBlocking {

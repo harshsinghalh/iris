@@ -15,12 +15,15 @@ class FocusTest {
         val latch = CountDownLatch(1)
         Deadline().use { deadline ->
             val elapsed = measureTimeMillis {
-                assertNull(deadline.read {
-                    latch.await(2, TimeUnit.SECONDS)
-                    "late"
-                })
+                assertNull(
+                    deadline.read {
+                        latch.await(2, TimeUnit.SECONDS)
+                        "late"
+                    }
+                )
             }
             latch.countDown()
+            println("Blocked focus call returned in $elapsed ms")
             assertTrue("Timed out after $elapsed ms", elapsed <= READ_BUDGET_MS)
         }
     }
@@ -35,8 +38,13 @@ class FocusTest {
         assertFalse(original.matches(original.copy(start = 0)))
         assertFalse(original.matches(original.copy(editable = false)))
         assertFalse(original.matches(original.copy(text = "another draft")))
-        listOf(id.copy(window = 3),id.copy(owner = "org.other"), id.copy(generation = 2),
-            id.copy(source = 10), id.copy(viewId = "different")).forEach {
+        listOf(
+            id.copy(window = 3),
+            id.copy(owner = "org.other"),
+            id.copy(generation = 2),
+            id.copy(source = 10),
+            id.copy(viewId = "different")
+        ).forEach {
             assertFalse(original.matches(original.copy(identity = it)))
         }
         assertTrue(original.matches(original.copy()))

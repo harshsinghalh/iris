@@ -29,15 +29,17 @@ object Shield {
 
     fun excluded(owner: String, blocked: Set<String>): Boolean {
         val name = owner.lowercase(Locale.ROOT)
-        return name.isBlank() || name in locked || name in blocked || privateApp.containsMatchIn(name)
+        return name.isBlank() || name in locked || blocked.any { name.equals(it, true) } ||
+            privateApp.containsMatchIn(name)
     }
 
     fun sensitive(input: Int, password: Boolean, hints: String): Boolean {
         val variation = input and InputType.TYPE_MASK_VARIATION
         val hidden = when (input and InputType.TYPE_MASK_CLASS) {
-            InputType.TYPE_CLASS_TEXT -> variation == InputType.TYPE_TEXT_VARIATION_PASSWORD ||
-                variation == InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD ||
-                variation == InputType.TYPE_TEXT_VARIATION_WEB_PASSWORD
+            InputType.TYPE_CLASS_TEXT ->
+                variation == InputType.TYPE_TEXT_VARIATION_PASSWORD ||
+                    variation == InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD ||
+                    variation == InputType.TYPE_TEXT_VARIATION_WEB_PASSWORD
             InputType.TYPE_CLASS_NUMBER -> variation == InputType.TYPE_NUMBER_VARIATION_PASSWORD
             else -> false
         }
