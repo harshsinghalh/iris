@@ -31,7 +31,7 @@ jobs:
           git diff --exit-code -- parity-fixtures
       - name: Prepare compilers
         run: |
-          sdkmanager "platforms;android-36" "build-tools;35.0.0" "ndk;29.0.14206865"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" "platforms;android-36" "build-tools;35.0.0" "ndk;29.0.14206865"
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/29.0.14206865" >> "$GITHUB_ENV"
           python3 -m venv "$RUNNER_TEMP/cmake"
           "$RUNNER_TEMP/cmake/bin/pip" install cmake==3.31.6 ninja==1.11.1.4
@@ -127,7 +127,8 @@ jobs:
           name: iris-device-profiles
           path: android/app/src/main/baselineProfiles
       - name: Prepare APK build tools
-        run: sdkmanager "platforms;android-36" "build-tools;35.0.0" "ndk;29.0.14206865"
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$ANDROID_HOME" "platforms;android-36" "build-tools;35.0.0" "ndk;29.0.14206865"
       - name: Sign, verify and stage
         working-directory: android
         env:
