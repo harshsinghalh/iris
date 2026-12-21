@@ -1,6 +1,7 @@
 package app.iris.designsystem
 
 import android.content.Context
+import android.os.SystemClock
 import android.view.View
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
@@ -23,6 +24,7 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -37,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.collections.immutable.PersistentMap
 import kotlinx.collections.immutable.persistentMapOf
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.StateFlow
 
 @Immutable
@@ -44,7 +47,8 @@ data class ReviewText(
     val source: String,
     val body: AnnotatedString = AnnotatedString(""),
     val status: String = "Choose a tone",
-    val translation: Boolean = false
+    val translation: Boolean = false,
+    val choices: Choices = Choices()
 )
 
 @Immutable
@@ -54,10 +58,13 @@ data class ReviewState(
     val mode: String = "fix",
     val editable: Boolean = false,
     val ready: Boolean = false,
-    val undo: Boolean = false
+    val undo: Boolean = false,
+    val destination: String = "100% offline · On device",
+    val started: Long? = null,
+    val busy: Boolean = false
 )
 
-enum class Action { Mode, Replace, Copy, Undo, Close, Retry }
+enum class Action { Mode, Replace, Copy, Undo, Close, Retry, Toggle }
 
 fun Context.reviewView(updates: StateFlow<ReviewState>, onAction: (Action, String) -> Unit): View =
     ComposeView(this).apply {
@@ -88,8 +95,9 @@ fun ReviewCard(state: ReviewState, onAction: (Action, String) -> Unit) {
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Title("Iris")
-        if (!state.undo) ModeRail(state, onAction)
-        ReviewBody(state.text)
+        Meter(state.destination, state.started)
+        if (!state.undo && !state.busy) ModeRail(state, onAction)
+        ReviewBody(state.text) { onAction(Action.Toggle, it.toString()) }
         Actions(state, onAction)
     }
 }
@@ -111,7 +119,28 @@ private fun ModeRail(state: ReviewState, onAction: (Action, String) -> Unit) {
 }
 
 @Composable
-private fun ReviewBody(text: ReviewText) {
+private fun Meter(destination: String, started: Long?) {
+    var now by remember(started) { mutableLongStateOf(SystemClock.elapsedRealtime()) }
+    LaunchedEffect(started) {
+        while (started != null) {
+            delay(METER_TICK)
+            now = SystemClock.elapsedRealtime()
+        }
+    }
+    val label = if (started == null) destination else "$destination · ${now - started} ms"
+    Text(
+        label,
+        fontFamily = Lettering.mono,
+        color = LocalPress.current.ink.primary,
+        modifier = Modifier.background(LocalPress.current.plate.wash).padding(8.dp),
+        fontSize = 13.sp
+    )
+}
+
+private const val METER_TICK = 100L
+
+@Composable
+private fun ReviewBody(text: ReviewText, toggle: (Int) -> Unit) {
     val palette = LocalPress.current
     Text(
         text.status,
@@ -120,13 +149,15 @@ private fun ReviewBody(text: ReviewText) {
         color = palette.ink.secondary,
         fontSize = 13.sp
     )
-    if (text.translation || text.body.isEmpty()) {
-        if (text.translation) Text("ORIGINAL", color = palette.plate.cobalt)
-        Text(text.source, fontFamily = Lettering.mono, color = palette.ink.secondary)
-    }
-    if (text.translation) Text("ENGLISH", color = palette.plate.cobalt)
-    if (text.body.isNotEmpty()) {
-        Text(
+    when {
+        text.translation -> Bilingual(text)
+        text.choices.parts.isNotEmpty() -> EditPreview(text.choices, toggle)
+        text.body.isEmpty() -> Text(
+            text.source,
+            fontFamily = Lettering.mono,
+            color = palette.ink.secondary
+        )
+        else -> Text(
             text.body,
             fontFamily = Lettering.mono,
             fontSize = 17.sp,
@@ -139,13 +170,13 @@ private fun ReviewBody(text: ReviewText) {
 @Composable
 private fun Actions(state: ReviewState, onAction: (Action, String) -> Unit) {
     FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        if (state.undo) {
+        if (state.undo && !state.busy) {
             Stamp("Undo") { onAction(Action.Undo, "") }
-        } else if (state.ready) {
+        } else if (state.ready && !state.busy) {
             if (state.editable) Stamp("Replace") { onAction(Action.Replace, "") }
             Stamp("Copy") { onAction(Action.Copy, "") }
             TextButton(onClick = { onAction(Action.Retry, state.mode) }) { Text("Regenerate") }
         }
-        TextButton(onClick = { onAction(Action.Close, "") }) { Text("Close") }
+        if (!state.busy) TextButton(onClick = { onAction(Action.Close, "") }) { Text("Close") }
     }
 }

@@ -1,0 +1,13 @@
+plugins {
+    alias(libs.plugins.library)
+    alias(libs.plugins.kotlin)
+    alias(libs.plugins.compose)
+}
+apply from: rootProject.file('common.gradle')
+android { namespace = 'app.iris.onboarding' }
+apply from: rootProject.file('compose.gradle')
+dependencies {
+    implementation project(':core:designsystem')
+    implementation project(':feature:models')
+    implementation project(':feature:panel')
+}

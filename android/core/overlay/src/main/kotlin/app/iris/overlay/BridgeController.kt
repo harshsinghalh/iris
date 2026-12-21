@@ -54,7 +54,8 @@ class BridgeController(
             val source = field.read() ?: return@launch
             if (source.identity.owner != owner || source.selected.isBlank()) return@launch
             selection = source
-            val mode = if (quick) "fix" else ""
+            val inline = quick && store.list("prefs")["quick"] != "false"
+            val mode = if (inline) "fix" else ""
             val draft = Draft(source.selected, owner, mode)
             val session = ReviewSession(
                 service,
@@ -65,7 +66,7 @@ class BridgeController(
                 source.editable
             )
             review = session
-            session.begin(quick)
+            session.begin(inline)
         }
     }
 

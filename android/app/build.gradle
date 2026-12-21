@@ -32,6 +32,8 @@ android {
 }
 dependencies {
     implementation libs.hilt
+    implementation 'androidx.window:window:1.4.0'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.4'
     ksp libs.compiler
     implementation "androidx.activity:activity-ktx:1.11.0"
     implementation project(':core:engine-bridge')
@@ -40,4 +42,15 @@ dependencies {
     implementation project(':core:textbridge')
     implementation project(':core:overlay')
     implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.9.4'
+}
+dependencies {
+    implementation project(':feature:panel')
+    implementation project(':feature:words')
+    implementation project(':feature:tones')
+    implementation project(':feature:apps')
+}
+dependencies {
+    implementation project(':feature:models')
+    implementation project(':feature:onboarding')
+    implementation project(':feature:settings')
 }

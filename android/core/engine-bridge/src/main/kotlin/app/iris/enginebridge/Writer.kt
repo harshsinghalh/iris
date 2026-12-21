@@ -1,7 +1,6 @@
 package app.iris.enginebridge
 
 import android.content.Context
-import java.io.File
 import kotlinx.collections.immutable.PersistentMap
 import kotlinx.collections.immutable.toPersistentMap
 import kotlinx.coroutines.Dispatchers
@@ -62,22 +61,36 @@ class Writer(
         }.toString()
     }
 
-    private suspend fun activate(settings: Map<String, String>) {
-        val root = modelDirectory(context)
+    suspend fun prepare() = withContext(Dispatchers.IO) {
+        val settings = store.list("prefs")
         val selected = settings["model"] ?: recommendedModel(context)
-        val available = officialModels().filter { File(root, it.filename).length() == it.bytes }
+        val available = installedModels(context)
         val model = available.firstOrNull { it.id == selected } ?: available.firstOrNull()
         checkNotNull(model) { "Download an Iris model first" }
         engine.idleMinutes = settings["idle"]?.toIntOrNull() ?: DEFAULT_IDLE
-        if (engine.state.value != model.id) engine.load(model, settings["vulkan"].toBoolean())
+        engine.workers.economy(settings["eco"].toBoolean())
+        if (engine.state.value != model.id) {
+            val probe = "${android.os.Build.FINGERPRINT}|${model.id}|${model.bytes}"
+            val enabled = probe == settings["gpuProbe"]
+            if (!engine.load(model, enabled) && enabled) store.put("prefs", "gpuProbe", null)
+        }
     }
 
     fun rewrite(draft: Draft, server: Server? = null): Flow<Event> = flow {
-        if (server == null) activate(store.list("prefs"))
+        if (server == null) prepare()
         emitAll(engine.check(input(draft), server))
     }.flowOn(Dispatchers.IO)
+
+    suspend fun remember(words: List<String>) {
+        if (words.isEmpty()) return
+        val protected = store.list("words")
+        words.distinct().filter { it.isNotBlank() && it !in protected }.forEach {
+            if (it.toByteArray().size <= MAX_TERM_BYTES) store.put("learned", it, "true")
+        }
+    }
 
     fun cancel() = engine.cancel()
 }
 
+private const val MAX_TERM_BYTES = 1024
 private const val DEFAULT_IDLE = 30

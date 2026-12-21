@@ -27,6 +27,18 @@ fun officialModels() = persistentListOf<Model>().builder().apply {
     }
 }.build()
 
+val importIds = listOf("custom-gemma", "custom-qwen")
+
+fun installedModels(context: Context): List<Model> {
+    val root = modelDirectory(context)
+    val pinned = officialModels().filter { File(root, it.filename).length() == it.bytes }
+    val custom = importIds.mapNotNull { id ->
+        val file = File(root, "$id.gguf")
+        if (file.isFile && file.length() > 0) Model(id, file.name, file.length()) else null
+    }
+    return pinned + custom
+}
+
 fun recommendedModel(context: Context): String {
     val memory = ActivityManager.MemoryInfo()
     context.getSystemService(ActivityManager::class.java).getMemoryInfo(memory)

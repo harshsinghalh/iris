@@ -1,0 +1,3 @@
+tasks.register('testDebugUnitTest') {
+    dependsOn subprojects.collect { it.path + ':testDebugUnitTest' }
+}

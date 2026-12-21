@@ -1,0 +1,12 @@
+plugins {
+    alias(libs.plugins.library)
+    alias(libs.plugins.kotlin)
+    alias(libs.plugins.compose)
+}
+apply from: rootProject.file('common.gradle')
+android { namespace = 'app.iris.words' }
+apply from: rootProject.file('compose.gradle')
+dependencies {
+    implementation project(':core:designsystem')
+}
+dependencies { testImplementation 'org.json:json:20250517' }

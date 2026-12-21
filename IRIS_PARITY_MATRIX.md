@@ -56,3 +56,14 @@ All paths below are under android-core-rust/crates. Tests are colocated with the
 | Paste fallback | ClipboardLease scopes a sensitive, tagged clip to selected text only. If Android prevents access to the previous clip, fallback declines the paste. | ClipboardLeaseTest covers failed paste, cancellation, user copying during the lease and an unreadable clipboard. |
 | Draggable flower, tone rail, guarded double-tap, instant undo | core/designsystem Petal and Review, core/overlay WindowHost, ReviewSession and BridgeController. Quick changes use the native Focus.android decision and a second live check. | PositionTest checks edge snapping and available bounds. Cross-OEM keyboard and gesture tests still require Android devices. |
 | Quick Settings | app IrisTile opens Iris when idle and releases a loaded model. | verify-package.py checks the tile binding permission and the accessibility service binding. |
+
+## Android writing and settings
+
+| Feature | Implementation | Checks and limitations |
+|---|---|---|
+| Interactive review | core/designsystem Changes, Review and core/overlay Answer, ReviewSession. Changes can be toggled individually. The native selected text is checked against the visible choices before copy or replace. | AnswerTest uses all 20 desktop examples and rejects mismatched input. Auto-learn records single-word reversions only after a completed action. |
+| Standalone editor and setup | feature/panel Writing, feature/onboarding Setup, feature/settings Home, app PlaygroundSession and MainActivity | Adaptive input and review, guided practice with protected mention and link, device menu and service status. Physical keyboard and folding tests pending. |
+| Words and personal rules | feature/words, feature/tones, app Personalization | DictionaryTest covers exact-case UTF-8 round trips and invalid inputs. RulesTest covers editing and duplicate names. Import merges new entries and leaves existing terms unchanged. |
+| App preferences | feature/apps, app Personalization, core/textbridge Shield | Uses the launcher package query plus locked and previously configured apps. No broad package visibility permission. ProfileTest checks label and package search. |
+| Models and memory | feature/models, app ModelController, ModelImport, GpuCanary, core/engine-bridge CpuPolicy | Model download and RAM status, guarded GGUF import, 1 or 4 CPU threads, device-specific Vulkan check in a private process. Real GPUs and storage providers still need device tests. |
+| Privacy | feature/settings Preferences and app Privacy | Explicit local IP opt-in applies only to standalone Playground. System integration uses the on-device writer. Airplane-mode test measures app UID traffic, including concurrent downloads, and checks a real model answer. |

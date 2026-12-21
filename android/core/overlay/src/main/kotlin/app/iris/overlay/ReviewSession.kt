@@ -1,23 +1,23 @@
 package app.iris.overlay
 
-import android.content.ClipData
-import android.content.ClipDescription
-import android.content.ClipboardManager
 import android.content.Context
-import android.os.PersistableBundle
+import android.os.SystemClock
 import androidx.compose.ui.text.AnnotatedString
 import app.iris.designsystem.Action
+import app.iris.designsystem.Choices
 import app.iris.designsystem.ReviewState
 import app.iris.designsystem.ReviewText
 import app.iris.enginebridge.Draft
 import app.iris.enginebridge.Event
+import app.iris.enginebridge.Server
 import app.iris.enginebridge.Writer
-import app.iris.nativecore.IrisException
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.json.JSONObject
 
 enum class Outcome { Applied, Review, Abort, Returned }
@@ -40,124 +40,147 @@ class ReviewSession(
     val state = MutableStateFlow(ReviewState(ReviewText(draft.text), editable = editable))
     private var job: Job? = null
     private var answer: JSONObject? = null
+    private var endpoint: Server? = null
 
-    fun begin(quick: Boolean) {
+    fun begin(quick: Boolean, server: Server? = null) {
+        endpoint = server
+        if (server != null) {
+            state.value = state.value.copy(destination = "Network enabled · ${server.url}")
+        }
         if (!quick) landing.reveal()
-        job = scope.launch {
-            guarded {
-                val modes = writer.modes()
-                val mode = draft.mode.ifBlank { writer.startingTone(draft.owner) }
-                state.value = state.value.copy(mode = mode, modes = modes)
-                if (draft.mode.isNotBlank()) runDraft(mode, quick, false)
-            }
+        start {
+            val modes = writer.modes()
+            val choice = draft.mode.ifBlank { writer.startingTone(draft.owner) }
+            val mode = choice.takeIf { it in modes } ?: "fix"
+            state.value = state.value.copy(mode = mode, modes = modes)
+            if (draft.mode.isNotBlank()) runDraft(mode, quick, false)
         }
     }
 
     fun stop() {
-        if (job?.isActive == true) writer.cancel()
+        if (state.value.started != null && job?.isActive == true) writer.cancel()
         job?.cancel()
         answer = null
     }
 
     fun action(event: Action, argument: String) {
+        val current = state.value
+        if (current.busy) return
         when (event) {
             Action.Mode, Action.Retry -> {
                 stop()
-                job = scope.launch { guarded { runDraft(argument, false, event == Action.Retry) } }
+                start { runDraft(argument, false, event == Action.Retry) }
             }
             Action.Close -> landing.close()
-            Action.Copy -> copy()
-            Action.Replace -> answer?.let { result ->
-                state.value = state.value.copy(ready = false)
-                job = scope.launch { guarded { commit(result, false) } }
+            Action.Toggle -> {
+                val choices = current.text.choices
+                val next = choices.toggle(argument.toIntOrNull() ?: 0)
+                state.value = current.copy(text = current.text.copy(choices = next))
             }
-            Action.Undo -> {
-                job = scope.launch {
+            Action.Copy, Action.Replace -> if (current.ready) {
+                answer?.let { result -> start { deliver(result, false, event == Action.Copy) } }
+            }
+            Action.Undo -> if (current.undo) {
+                start {
+                    state.value = current.copy(busy = true)
                     if (landing.undo()) {
                         landing.close()
                     } else {
-                        status(
-                            "The field changed. Undo cancelled."
-                        )
+                        failure("The field changed. Undo cancelled.")
                     }
                 }
             }
         }
     }
 
-    private suspend fun guarded(block: suspend () -> Unit) {
-        try {
-            block()
-        } catch (cancelled: CancellationException) {
-            throw cancelled
-        } catch (_: IllegalStateException) {
-            failure("Open Iris and download a model to start.")
-        } catch (_: IrisException) {
-            failure("Iris could not verify this edit. The original is unchanged.")
-        } catch (_: java.security.GeneralSecurityException) {
-            failure("Unlock the device to access your Iris settings.")
-        }
-    }
-
-    private suspend fun runDraft(mode: String, quick: Boolean, retry: Boolean) {
-        state.value = state.value.copy(mode = mode, ready = false)
-        status("Checking on device…")
-        writer.rewrite(draft.copy(mode = mode, retry = retry)).collect { event ->
-            when (event) {
-                is Event.Stream -> status("Working on device…", AnnotatedString(event.text))
-                is Event.Finished -> finish(JSONObject(event.json), quick)
-            }
-        }
+    private fun start(block: suspend () -> Unit) {
+        job = scope.launch { guarded(::failure, block) }
     }
 
     private fun failure(message: String) {
-        status(message)
-        landing.reveal()
-    }
-
-    private fun status(message: String, body: AnnotatedString = AnnotatedString("")) {
-        state.value = state.value.copy(text = ReviewText(draft.text, body, message))
-    }
-
-    private suspend fun finish(result: JSONObject, quick: Boolean) {
-        val verdict = result.getJSONObject("verdict")
-        val clean = verdict.getString("kind") == "unchanged"
-        val translation = result.getBoolean("translated")
-        val body = formatAnswer(context, result)
-        val elapsed = result.getLong("latency_ms")
-        val label = if (clean) "Looks good as written" else "On device · $elapsed ms"
-        answer = result
+        answer = null
         state.value = state.value.copy(
-            text = ReviewText(draft.text, body, label, translation),
-            ready = !clean
+            text = ReviewText(draft.text, status = message),
+            started = null,
+            ready = false,
+            busy = false,
+            undo = false
         )
-        if (quick && !clean) commit(result, true) else landing.reveal()
-    }
-
-    private suspend fun commit(result: JSONObject, quick: Boolean) {
-        val replacement = result.getJSONObject("verdict").getString("text")
-        when (landing.commit(replacement, result, quick)) {
-            Outcome.Applied -> {
-                state.value = state.value.copy(undo = true, ready = false)
-                status("Fixed", AnnotatedString(replacement))
-            }
-            Outcome.Abort -> {
-                state.value = state.value.copy(ready = false)
-                status("The field changed. Nothing was replaced.")
-            }
-            Outcome.Returned -> return
-            Outcome.Review -> state.value = state.value.copy(ready = true)
-        }
         landing.reveal()
     }
 
-    private fun copy() {
-        val text = answer?.getJSONObject("verdict")?.getString("text") ?: return
-        val clip = ClipData.newPlainText("Iris", text)
-        clip.description.extras = PersistableBundle().apply {
-            putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true)
+    private suspend fun runDraft(mode: String, quick: Boolean, retry: Boolean) {
+        val label = if (endpoint == null) "Checking on device…" else "Contacting local server…"
+        state.value = state.value.copy(
+            mode = mode,
+            ready = false,
+            started = SystemClock.elapsedRealtime(),
+            text = ReviewText(draft.text, status = label)
+        )
+        writer.rewrite(draft.copy(mode = mode, retry = retry), endpoint).collect { event ->
+            when (event) {
+                is Event.Stream -> {
+                    val stream = ReviewText(draft.text, AnnotatedString(event.text), label)
+                    state.value = state.value.copy(text = stream)
+                }
+                is Event.Finished -> finish(event.json, quick)
+            }
         }
-        context.getSystemService(ClipboardManager::class.java).setPrimaryClip(clip)
-        status("Copied", state.value.text.body)
+    }
+
+    private suspend fun finish(json: String, quick: Boolean) {
+        val (result, text) = withContext(Dispatchers.Default) {
+            val result = JSONObject(json)
+            check(result.getString("original") == draft.text)
+            val verdict = result.getJSONObject("verdict")
+            val clean = verdict.getString("kind") == "unchanged"
+            val translation = result.getBoolean("translated")
+            val changes = if (clean || translation) Choices() else parseChanges(result)
+            val elapsed = result.getLong("latency_ms")
+            val count = verdict.getInt("count")
+            val label = if (clean) "Looks good as written" else "$count words changed"
+            val body = AnnotatedString(verdict.getString("text"))
+            result to ReviewText(draft.text, body, "$label · $elapsed ms", translation, changes)
+        }
+        answer = result
+        val changed = text.body.text != draft.text
+        state.value = state.value.copy(text = text, ready = changed, started = null)
+        if (quick && changed) deliver(result, true, false) else landing.reveal()
+    }
+
+    private suspend fun deliver(result: JSONObject, quick: Boolean, copy: Boolean) {
+        val current = state.value
+        state.value = current.copy(busy = true)
+        val output = resolve(result, current.text.choices)
+        if (copy) {
+            context.copyPrivate(output.text)
+            state.value = current.copy(text = current.text.copy(status = "Copied"))
+            learn(writer, output.learn)
+        } else {
+            val outcome = landing.commit(output.text, result, quick)
+            when (outcome) {
+                Outcome.Applied -> {
+                    val preview = ReviewText(draft.text, AnnotatedString(output.text), "Fixed")
+                    state.value = current.copy(undo = true, ready = false, text = preview)
+                }
+                Outcome.Abort -> failure("The field changed. Nothing was replaced.")
+                Outcome.Returned -> Unit
+                Outcome.Review -> state.value = current.copy(ready = true)
+            }
+            if (outcome != Outcome.Returned) landing.reveal()
+            if (outcome == Outcome.Applied || outcome == Outcome.Returned) {
+                learn(writer, output.learn)
+            }
+        }
+    }
+}
+
+private suspend fun learn(writer: Writer, terms: List<String>) {
+    if (terms.isNotEmpty()) {
+        withContext(NonCancellable) {
+            guarded({ android.util.Log.w("Iris", "Could not save learned words") }) {
+                writer.remember(terms)
+            }
+        }
     }
 }

@@ -115,18 +115,23 @@ class IrisEngine(private val context: Context) {
     }
 
     fun release() {
-        scope.launch {
-            runtime.cancel()
-            gate.withLock {
-                runtime.unload()
-                status.value = ""
-                sleep?.cancel()
-            }
-        }
+        scope.launch { evict() }
     }
 
+    suspend fun evict() = withContext(Dispatchers.IO) {
+        runtime.cancel()
+        gate.withLock {
+            runtime.unload()
+            status.value = ""
+            sleep?.cancel()
+        }
+        Unit
+    }
+
+    val workers = CpuPolicy { runtime.thermal(it) }
+
     fun thermal(severe: Boolean) {
-        scope.launch { runtime.thermal(severe) }
+        scope.launch { workers.thermal(severe) }
     }
 
     suspend fun prewarm(mode: String, rules: List<String>) = withContext(Dispatchers.Default) {

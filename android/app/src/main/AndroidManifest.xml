@@ -1,4 +1,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN"/>
+            <category android:name="android.intent.category.LAUNCHER"/>
+        </intent>
+    </queries>
     <application
         android:name=".IrisApplication"
         android:allowBackup="false"
@@ -39,6 +45,7 @@
                 <data android:mimeType="text/plain"/>
             </intent-filter>
         </activity>
+        <service android:name=".GpuCanary" android:exported="false" android:process=":probe"/>
         <service android:name=".IrisTile" android:label="Iris Fix"
             android:icon="@drawable/iris_mark" android:exported="true"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">

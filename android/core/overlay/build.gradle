@@ -5,10 +5,15 @@ plugins {
 apply from: rootProject.file('common.gradle')
 android { namespace = 'app.iris.overlay' }
 dependencies {
+    testImplementation "org.json:json:20250517"
     implementation project(':core:engine-bridge')
     implementation project(':core:designsystem')
     implementation project(':core:textbridge')
     implementation 'androidx.savedstate:savedstate:1.3.3'
     implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.9.4'
     implementation 'androidx.activity:activity-ktx:1.11.0'
+}
+tasks.withType(Test).configureEach {
+    inputs.file rootProject.file('../parity-fixtures/diff.json')
+    systemProperty 'iris.diff.fixtures', rootProject.file('../parity-fixtures/diff.json').absolutePath
 }
