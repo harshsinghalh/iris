@@ -9,6 +9,7 @@ python3 verify-tests.py
 python3 verify-snapshots.py
 python3 -m unittest discover -s ../stress-tests -p 'test_*.py'
 python3 verify-package.py
+python3 verify-runners.py
 tools="${ANDROID_HOME:?Set ANDROID_HOME}/build-tools/35.0.0"
 for flavor in foss standard; do
     apk="app/build/outputs/apk/$flavor/debug/app-$flavor-debug.apk"

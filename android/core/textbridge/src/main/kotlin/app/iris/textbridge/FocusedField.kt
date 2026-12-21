@@ -64,7 +64,8 @@ private fun AccessibilityNodeInfo.overwrite(desired: Selection, valid: () -> Boo
         putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, desired.text)
     }
     val result = valid() && performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, args)
-    if (result && desired.start >= 0 && desired.end >= desired.start && valid()) {
+    val cursorKnown = desired.start >= 0 && desired.end >= desired.start
+    if (result && cursorKnown && valid()) {
         setRange(desired.start, desired.end)
     }
     return result

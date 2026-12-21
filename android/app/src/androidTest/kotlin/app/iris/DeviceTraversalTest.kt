@@ -1,5 +1,6 @@
 package app.iris
 
+import android.app.Application
 import android.content.Context
 import android.os.StrictMode
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -16,6 +17,7 @@ import androidx.metrics.performance.JankStats
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.espresso.accessibility.AccessibilityChecks
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
 import app.cash.turbine.test
 import app.iris.settings.Page
 import java.util.concurrent.ConcurrentLinkedQueue
@@ -23,6 +25,7 @@ import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.runBlocking
+import leakcanary.AppWatcher
 import leakcanary.DetectLeaksAfterTestSuccess
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -42,6 +45,11 @@ private class OnboardingState : ExternalResource() {
     private var previous: String? = null
 
     override fun before() = runBlocking {
+        InstrumentationRegistry.getInstrumentation().runOnMainSync {
+            val app = ApplicationProvider.getApplicationContext<Application>()
+            if (!AppWatcher.isInstalled) AppWatcher.manualInstall(app)
+            check(AppWatcher.isInstalled)
+        }
         previous = store.list("prefs")["step"]
         store.put("prefs", "step", "Enable")
     }

@@ -16,6 +16,8 @@ OUT = APP / "build/outputs"
 LIBS = ROOT.parent / "android-core-rust/target/android/jniLibs"
 FONTS = json.loads((ROOT.parent / "parity-fixtures/fonts.json").read_text())
 ABIS = {"arm64-v8a", "x86_64"}
+NOTICES = {"Iris-MIT.txt": ROOT.parent / "LICENSE"}
+NOTICES.update({p.name: p for p in (ROOT.parent / "android-core-rust/notices").glob("*.txt")})
 
 
 def require(ok, reason):
@@ -67,6 +69,11 @@ def inspect_package(apk, abis):
                            if n.startswith("assets/licenses/") or n.endswith(".ttf")}
         for filename, expected in FONTS.items():
             require(expected in resource_hashes, f"Missing or changed font or license {filename}")
+        for name, source in NOTICES.items():
+            require(archive.read(f"assets/licenses/{name}") == source.read_bytes(),
+                    f"Attribution missing or modified: {name}")
+        manifest = archive.read("AndroidManifest.xml").replace(b"\0", b"")
+        require(b"BenchmarkSetupActivity" not in manifest, "Test-only setup is in a release")
         inspect_dex(archive)
         prof = "assets/dexopt/baseline.prof"
         meta = "assets/dexopt/baseline.profm"

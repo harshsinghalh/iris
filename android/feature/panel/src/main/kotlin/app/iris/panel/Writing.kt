@@ -42,6 +42,13 @@ private const val PANE_GAP = 16
 private fun trigger(key: KeyEvent) =
     key.isAltPressed && (key.key == Key.I || (key.isCtrlPressed && key.key == Key.G))
 
+private fun ReviewState?.canReplace() = this != null && ready && editable
+
+private fun ReviewState?.modeKey(key: Key): String? {
+    if (this == null || undo) return null
+    return modes.keys.elementAtOrNull(digits.indexOf(key))
+}
+
 private fun shortcut(
     key: KeyEvent,
     state: Writing,
@@ -50,14 +57,13 @@ private fun shortcut(
 ): Boolean {
     if (key.type != KeyEventType.KeyDown || state.review?.busy == true) return false
     val review = state.review
-    val mode = review?.modes?.keys?.elementAtOrNull(digits.indexOf(key.key))
+    val mode = review.modeKey(key.key)
     return when {
         trigger(key) && state.draft.isNotBlank() -> run("fix")
-        key.key == Key.Enter && review?.ready == true && review.editable ->
-            action(Action.Replace, "")
+        key.key == Key.Enter && review.canReplace() -> action(Action.Replace, "")
         key.key == Key.Escape && review != null -> action(Action.Close, "")
         key.key == Key.Z && key.isCtrlPressed && review?.undo == true -> action(Action.Undo, "")
-        mode != null && review?.undo == false -> action(Action.Mode, mode)
+        mode != null -> action(Action.Mode, mode)
         else -> null
     } != null
 }
