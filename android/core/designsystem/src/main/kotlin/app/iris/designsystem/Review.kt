@@ -61,7 +61,8 @@ data class ReviewState(
     val undo: Boolean = false,
     val destination: String = "100% offline · On device",
     val started: Long? = null,
-    val busy: Boolean = false
+    val busy: Boolean = false,
+    val theme: Press? = null
 )
 
 enum class Action { Mode, Replace, Copy, Undo, Close, Retry, Toggle }
@@ -69,10 +70,8 @@ enum class Action { Mode, Replace, Copy, Undo, Close, Retry, Toggle }
 fun Context.reviewView(updates: StateFlow<ReviewState>, onAction: (Action, String) -> Unit): View =
     ComposeView(this).apply {
         setContent {
-            IrisTheme {
-                val state by updates.collectAsState()
-                ReviewCard(state, onAction)
-            }
+            val state by updates.collectAsState()
+            IrisTheme(state.theme) { ReviewCard(state, onAction) }
         }
     }
 

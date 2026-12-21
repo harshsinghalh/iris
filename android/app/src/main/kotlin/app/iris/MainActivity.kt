@@ -23,6 +23,7 @@ import app.iris.onboarding.Setup
 import app.iris.onboarding.SetupAction
 import app.iris.settings.UiEvent
 import app.iris.settings.showIris
+import app.iris.textbridge.incoming
 import app.iris.words.WordEdit
 import dagger.hilt.android.AndroidEntryPoint
 import kotlin.math.ceil
@@ -50,6 +51,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         operation = savedInstanceState?.getString("document").orEmpty()
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        if (savedInstanceState == null) incoming(intent, true)?.let { model.share(it.text) }
+        intent.removeExtra(Intent.EXTRA_TEXT)
         showIris(model.state, ::send)
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {

@@ -34,6 +34,8 @@ class Writer(
     private val engine: IrisEngine,
     private val store: PrivateStore
 ) {
+    suspend fun theme(): String? = store.list("prefs")["theme"]
+
     suspend fun startingTone(owner: String) = store.list("apps")[owner] ?: defaultTone(owner)
 
     suspend fun modes(): PersistentMap<String, String> = withContext(Dispatchers.IO) {
@@ -65,7 +67,9 @@ class Writer(
         val settings = store.list("prefs")
         val selected = settings["model"] ?: recommendedModel(context)
         val available = installedModels(context)
-        val model = available.firstOrNull { it.id == selected } ?: available.firstOrNull()
+        val model = available.firstOrNull { it.id == selected }
+            ?: available.firstOrNull { it.id == recommendedModel(context) }
+            ?: available.firstOrNull()
         checkNotNull(model) { "Download an Iris model first" }
         engine.idleMinutes = settings["idle"]?.toIntOrNull() ?: DEFAULT_IDLE
         engine.workers.economy(settings["eco"].toBoolean())

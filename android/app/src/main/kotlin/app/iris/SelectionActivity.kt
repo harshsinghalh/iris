@@ -49,8 +49,21 @@ abstract class SelectionActivity(private val mode: String, private val shared: B
     }
 
     private fun open(owner: String) {
-        val request = incoming(intent, shared) ?: return finish()
+        val request = incoming(intent, shared)
+        if (request == null) {
+            finish()
+            return
+        }
         val source = request.text
+        if (shared) {
+            val open = Intent(this, MainActivity::class.java)
+                .setAction(Intent.ACTION_SEND)
+                .setType("text/plain")
+                .putExtra(Intent.EXTRA_TEXT, source)
+            startActivity(open)
+            finish()
+            return
+        }
         editable = request.editable
         val deps = dependencies()
         val writer = Writer(applicationContext, deps.engine(), deps.store())

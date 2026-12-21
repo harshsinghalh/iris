@@ -167,3 +167,34 @@ Build through the scripts rather than `swift build` or `cargo build` alone: only
 ## License
 
 [MIT](LICENSE).
+
+## Iris for Android
+
+Android supports API 28 and newer on arm64-v8a and x86_64. The Android project is developed against this fork's desktop implementation. Check [the verification record](BUILD_VERIFICATION_LOG.md) before distributing a build. See [the parity matrix](IRIS_PARITY_MATRIX.md) for the mapping from desktop behavior to the native Android implementation.
+
+### Build and install for development
+
+Use a Linux x86_64 build machine with Git, CMake, Ninja, Clang, Python 3, a current stable Rust toolchain, cargo-ndk, JDK 21, Android SDK 36, build-tools 35.0.0 and NDK 29.0.14206865. Set `ANDROID_HOME`, `ANDROID_NDK_HOME` and `JAVA_HOME`. Run these commands from the repository root.
+
+```bash
+rustup target add aarch64-linux-android x86_64-linux-android
+cd android-core-rust
+./build-llama.sh host arm64-v8a x86_64
+./verify.sh
+./android.sh
+cd ../android
+bash verify.sh
+./gradlew :app:installFossDebug
+```
+
+The last command requires a connected development device. The standard distribution uses `:app:installStandardDebug`. The project excludes models and signing keys from the APK. First use downloads a pinned model, starting with Tiny at approximately 471 MB. Keep space for the file and transfer overhead. Wait for checksum verification before entering the practice exercise. To try local correction without network access, enable airplane mode and run the offline test in Settings.
+
+### Editing and privacy
+
+- Select text and choose **Iris Fix** or **Iris Tone** in an app that offers Android's selection actions. Only an editable selection can return replacement text. Share plain text to Iris to open it in Playground.
+- The optional accessibility service adds a draggable flower for eligible editors. Tap it for review. Double-tap requests a small verified fix. Review larger rewrites and translations before applying. A changed editor cancels write-back and undo.
+- Iris checks the blocked-app list and available field metadata before reading text. If Android hides the old clipboard, a paste fallback cannot safely restore it and is refused. Use Copy to explicitly copy the reviewed result.
+- Playground uses an on-device model by default. Enabling a private-IP server in Settings sends Playground text and instructions to that server. HTTP is unencrypted. The selection actions and floating flower always use the on-device path.
+- Protected words and settings use an encrypted database in private storage. Word exports are ordinary unencrypted JSON at the chosen document location. Delete the export when it is no longer needed.
+
+Android retains the upstream MIT attribution and bundles the original SIL Open Font License notices under `android/app/src/main/assets/licenses`.

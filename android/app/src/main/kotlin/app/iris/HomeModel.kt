@@ -44,6 +44,7 @@ class HomeModel @Inject constructor(
     private val data = Personalization(context, store, writer)
     private val models = ModelController(context, store, engine, mutable)
     private val edits = Mutex()
+    private var pendingShare: String? = null
 
     init {
         launch {
@@ -59,7 +60,18 @@ class HomeModel @Inject constructor(
                     writing = it.writing.copy(draft = draft)
                 )
             }
+            share()
             models.observe(viewModelScope) { launch { models.refresh() } }
+        }
+    }
+
+    fun share(text: String? = pendingShare) {
+        if (text != null && state.value.ready && state.value.setup.step == Step.Complete) {
+            playground.edit(text)
+            pendingShare = null
+            mutable.update { it.copy(page = Page.Playground) }
+        } else {
+            pendingShare = text
         }
     }
 
@@ -150,6 +162,7 @@ class HomeModel @Inject constructor(
         if (target == Step.Practice) playground.edit(PRACTICE)
         if (current == Step.Practice) playground.close()
         mutable.update { it.copy(setup = it.setup.copy(step = target)) }
+        share()
     }
 
     fun document(uri: Uri, operation: String) = launch {

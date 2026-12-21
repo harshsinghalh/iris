@@ -5,6 +5,7 @@ import android.os.SystemClock
 import androidx.compose.ui.text.AnnotatedString
 import app.iris.designsystem.Action
 import app.iris.designsystem.Choices
+import app.iris.designsystem.Press
 import app.iris.designsystem.ReviewState
 import app.iris.designsystem.ReviewText
 import app.iris.enginebridge.Draft
@@ -52,7 +53,9 @@ class ReviewSession(
             val modes = writer.modes()
             val choice = draft.mode.ifBlank { writer.startingTone(draft.owner) }
             val mode = choice.takeIf { it in modes } ?: "fix"
-            state.value = state.value.copy(mode = mode, modes = modes)
+            val theme = writer.theme()
+            val press = Press.entries.firstOrNull { it.name == theme }
+            state.value = state.value.copy(mode = mode, modes = modes, theme = press)
             if (draft.mode.isNotBlank()) runDraft(mode, quick, false)
         }
     }
