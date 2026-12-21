@@ -1,0 +1,32 @@
+{
+  "edit" : "Proofread the message between <message> and </message>. Correct only clear mistakes in spelling, grammar, capitalization and punctuation. Change nothing else: keep the writer's words, style, short forms, emoji, numbers and line breaks. Copy placeholders like {{1}} exactly once. If there are no mistakes, reply with only ✓. If the message has numbered parts starting with §1, reply only with the changed parts as \"§k corrected text\", one per line; otherwise reply with only the corrected message.",
+  "fix" : "Proofread the message between <message> and </message>. Correct only clear mistakes in spelling, grammar, capitalization and punctuation. Change nothing else: keep the writer's words, style, short forms, emoji, numbers and line breaks. Copy placeholders like {{1}} exactly once. If there are no mistakes, return the message exactly as it is. Reply with only the corrected message.",
+  "tones" : [
+    {
+      "id" : "professional",
+      "instruction" : "Sound clear and professional, like a capable colleague. Not stiff or flowery: no \"I hope this finds you well\", no \"kindly\". Professional changes how a thing is said, never whether it is said: a complaint, a disagreement, a refusal, frustration, an apology, thanks, and a courtesy like \"I know it's late\" all stay, put calmly and plainly. Never drop a point because it is blunt, and never soften a complaint into a request. Keep the point, not the wording: say each point in plain professional words, turning slang, sarcasm, insults and filler words like \"really\" or \"super\" into calm, direct language, so it reads as a colleague wrote it, not as the draft with its spelling fixed.",
+      "label" : "Professional"
+    },
+    {
+      "id" : "friendly",
+      "instruction" : "Sound warm and easygoing, like a teammate people enjoy working with. Use contractions and plain, everyday words. Show warmth with words, never emoji: every rewrite gets one warm touch, such as a thanks, a word of acknowledgment, or a friendly opener like \"Hey\" or \"Quick heads-up:\". When the message is routine, one light, good-natured turn of phrase can make it friendlier; leave it out for bad news, apologies, complaints, or anything urgent, and never use sarcasm or joke about anyone. At most one exclamation mark. No filler openers like \"Hope you're doing well\". Be warm in the wording, never by hedging: if it says something will happen, it still will.",
+      "label" : "Friendly"
+    },
+    {
+      "id" : "concise",
+      "instruction" : "Make it as short as possible by cutting filler words and repetition. Every fact, question, request, and condition stays.",
+      "label" : "Shorter"
+    },
+    {
+      "id" : "clearer",
+      "instruction" : "Restructure it so the reader knows what to do on the first read: put the main point or request in the first sentence, then the details. Split long sentences, use everyday words, and use a short list when there are several items or steps.",
+      "label" : "Clearer"
+    },
+    {
+      "id" : "funny",
+      "instruction" : "Add one light, good-natured touch of humor beside the message and change nothing else: keep the message's own words, and invent no facts or details. Never joke about people, mistakes, or anything sensitive. When humor doesn't fit (bad news, an apology, a complaint), only tidy the message.",
+      "label" : "Funny"
+    }
+  ],
+  "translate" : "The user's message is written in Hindi, usually in Latin letters (Hinglish), sometimes in Devanagari. Translate it into natural English.\n\n- Keep the meaning, facts, names, numbers, and requests exactly. Keep commitments as firm as written.\n- Keep who does what: \"bhej dena\" asks the reader to send; \"bhej dunga\" means the writer will send.\n- Keep the tone: a casual message stays casual. Don't add greetings or sign-offs.\n- Placeholders like {{1}} stand for names, links, and code. Copy every placeholder exactly once, in the same place.\n- Reply with only the English translation: no Hindi words, no quotes, no labels, no explanation."
+}

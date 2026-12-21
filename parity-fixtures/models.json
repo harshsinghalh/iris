@@ -1,0 +1,42 @@
+[
+  {
+    "id": "tiny",
+    "revision": "3591cc784afadbfc534a41ebbae15d2ad3b31086",
+    "repo": "ImAXISOG/iris-qwen-3.5-0.8b-gguf",
+    "file": "iris-qwen-3.5-0.8b-v0.8-Q4_K_S.gguf",
+    "size": 471482240,
+    "sha256": "23c7dc52baaf59bf4cf4edba469416787be68b87bbba6f57dacec91fd6fdcc43",
+    "hybrid": true,
+    "gemma": false
+  },
+  {
+    "id": "fast",
+    "revision": "f2c88dabb095aa92e7648d696fcb26021c8518e7",
+    "repo": "ImAXISOG/iris-qwen-3.5-2b-gguf",
+    "file": "iris-qwen-3.5-2b-v0.8-Q4_K_S.gguf",
+    "size": 1212055424,
+    "sha256": "84937207d9ef6bbd7b2efeb156a41bf693f163e5e08720c089cce30b93a09871",
+    "hybrid": true,
+    "gemma": false
+  },
+  {
+    "id": "best",
+    "revision": "9b0a1e02aca9a85e6bd6c2e8052051528fb31fbf",
+    "repo": "ImAXISOG/iris-gemma-4-e4b-it-gguf",
+    "file": "iris-gemma-4-e4b-it-v0.8-Q4_K_M.gguf",
+    "size": 4608623680,
+    "sha256": "961bf3131828df4fba479235cac5c933edba4c0e6270c3960b08ff5b25eb778e",
+    "hybrid": true,
+    "gemma": true
+  },
+  {
+    "id": "lighter",
+    "revision": "37ae51d558da88859cc46eb3969b081d5cd60394",
+    "repo": "ImAXISOG/iris-gemma-4-e2b-it-gguf",
+    "file": "iris-gemma-4-e2b-it-Q4_K_M.gguf",
+    "size": 2810565568,
+    "sha256": "729a89ccf950f17cdf85daef79cd8d474ccad52ac049ef37da51e5b21ee93bdd",
+    "hybrid": false,
+    "gemma": true
+  }
+]

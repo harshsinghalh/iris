@@ -1,0 +1,784 @@
+[
+  {
+    "input" : "@ann and @bob.jr-1: #design-lab :ship_it:!",
+    "markers" : true,
+    "masked" : "{{1}} and {{2}}: {{3}} {{4}}!",
+    "shown" : [
+      1,
+      2,
+      3,
+      4
+    ],
+    "spans" : [
+      "@ann",
+      "@bob.jr-1",
+      "#design-lab",
+      ":ship_it:"
+    ],
+    "terms" : [
+      "Iris",
+      "Iris Studio",
+      "C++",
+      "SKU-7",
+      "हरि",
+      "O’Brien",
+      "a.b"
+    ]
+  },
+  {
+    "input" : "@ann and @bob.jr-1: #design-lab :ship_it:!",
+    "markers" : false,
+    "masked" : "{{1}} and {{2}}: {{3}} {{4}}!",
+    "shown" : [
+      1,
+      2,
+      3,
+      4
+    ],
+    "spans" : [
+      "@ann",
+      "@bob.jr-1",
+      "#design-lab",
+      ":ship_it:"
+    ],
+    "terms" : [
+      "Iris",
+      "Iris Studio",
+      "C++",
+      "SKU-7",
+      "हरि",
+      "O’Brien",
+      "a.b"
+    ]
+  },
+  {
+    "input" : "a@b.co, admin+team@example.org or https://iris.app/p?q=1.",
+    "markers" : true,
+    "masked" : "{{2}}, {{3}} or {{1}}.",
+    "shown" : [
+      1,
+      2,
+      3
+    ],
+    "spans" : [
+      "https://iris.app/p?q=1",
+      "a@b.co",
+      "admin+team@example.org"
+    ],
+    "terms" : [
+      "Iris",
+      "Iris Studio",
+      "C++",
+      "SKU-7",
+      "हरि",
+      "O’Brien",
+      "a.b"
+    ]
+  },
+  {
+    "input" : "a@b.co, admin+team@example.org or https://iris.app/p?q=1.",
+    "markers" : false,
+    "masked" : "{{2}}, {{3}} or {{1}}.",
+    "shown" : [
+      1,
+      2,
+      3
+    ],
+    "spans" : [
+      "https://iris.app/p?q=1",
+      "a@b.co",
+      "admin+team@example.org"
+    ],
+    "terms" : [
+      "Iris",
+      "Iris Studio",
+      "C++",
+      "SKU-7",
+      "हरि",
+      "O’Brien",
+      "a.b"
+    ]
+  },
+  {
+    "input" : "<@U123> <#C123|team> <https://a.dev|Link>",
+    "markers" : true,
+    "masked" : "{{1}} {{2}} {{3}}",
+    "shown" : [
+      1,
+      2,
+      3
+    ],
+    "spans" : [
+      "<@U123>",
+      "<#C123|team>",
+      "<https://a.dev|Link>"
+    ],
+    "terms" : [
+      "Iris",
+      "Iris Studio",
+      "C++",
+      "SKU-7",
+      "हरि",
+      "O’Brien",
+      "a.b"
+    ]
+  },
+  {
+    "input" : "<@U123> <#C123|team> <https://a.dev|Link>",
+    "markers" : false,
+    "masked" : "{{1}} {{2}} {{3}}",
+    "shown" : [
+      1,
+      2,
+      3
+    ],
+    "spans" : [
+      "<@U123>",
+      "<#C123|team>",
+      "<https://a.dev|Link>"
+    ],
+    "terms" : [
+      "Iris",
+      "Iris Studio",
+      "C++",
+      "SKU-7",
+      "हरि",
+      "O’Brien",
+      "a.b"
+    ]
+  },
+  {
+    "input" : "please send `a@b.com = x` soon",
+    "markers" : true,
+    "masked" : "please send {{1}} soon",
+    "shown" : [
+      1
+    ],
+    "spans" : [
+      "`a@b.com = x`"
+    ],
+    "terms" : [
+      "Iris",
+      "Iris Studio",
+      "C++",
+      "SKU-7",
+      "हरि",
+      "O’Brien",
+      "a.b"
+    ]
+  },
+  {
+    "input" : "please send `a@b.com = x` soon",
+    "markers" : false,
+    "masked" : "please send {{1}} soon",
+    "shown" : [
+      1
+    ],
+    "spans" : [
+      "`a@b.com = x`"
+    ],
+    "terms" : [
+      "Iris",
+      "Iris Studio",
+      "C++",
+      "SKU-7",
+      "हरि",
+      "O’Brien",
+      "a.b"
+    ]
+  },
+  {
+    "input" : "pre ```js\n#cat {{9}}\n``` post",
+    "markers" : true,
+    "masked" : "pre {{2}} post",
+    "shown" : [
+      2
+    ],
+    "spans" : [
+      "{{9}}",
+      "```js\n#cat {{9}}\n```"
+    ],
+    "terms" : [
+      "Iris",
+      "Iris Studio",
+      "C++",
+      "SKU-7",
+      "हरि",
+      "O’Brien",
+      "a.b"
+    ]
+  },
+  {
+    "input" : "pre ```js\n#cat {{9}}\n``` post",
+    "markers" : false,
+    "masked" : "pre {{2}} post",
+    "shown" : [
+      2
+    ],
+    "spans" : [
+      "{{9}}",
+      "```js\n#cat {{9}}\n```"
+    ],
+    "terms" : [
+      "Iris",
+      "Iris Studio",
+      "C++",
+      "SKU-7",
+      "हरि",
+      "O’Brien",
+      "a.b"
+    ]
+  },
+  {
+    "input" : "prefix{{1}} and {{0001}} and {{0}}",
+    "markers" : true,
+    "masked" : "prefix{{1}} and {{2}} and {{3}}",
+    "shown" : [
+      1,
+      2,
+      3
+    ],
+    "spans" : [
+      "{{1}}",
+      "{{0001}}",
+      "{{0}}"
+    ],
+    "terms" : [
+      "Iris",
+      "Iris Studio",
+      "C++",
+      "SKU-7",
+      "हरि",
+      "O’Brien",
+      "a.b"
+    ]
+  },
+  {
+    "input" : "prefix{{1}} and {{0001}} and {{0}}",
+    "markers" : false,
+    "masked" : "prefix{{1}} and {{2}} and {{3}}",
+    "shown" : [
+      1,
+      2,
+      3
+    ],
+    "spans" : [
+      "{{1}}",
+      "{{0001}}",
+      "{{0}}"
+    ],
+    "terms" : [
+      "Iris",
+      "Iris Studio",
+      "C++",
+      "SKU-7",
+      "हरि",
+      "O’Brien",
+      "a.b"
+    ]
+  },
+  {
+    "input" : "Iris Studio vs Iris and IrisXYZ C++ SKU-7",
+    "markers" : true,
+    "masked" : "{{1}} vs {{2}} and IrisXYZ {{3}} {{4}}",
+    "shown" : [
+      1,
+      2,
+      3,
+      4
+    ],
+    "spans" : [
+      "Iris Studio",
+      "Iris",
+      "C++",
+      "SKU-7"
+    ],
+    "terms" : [
+      "Iris",
+      "Iris Studio",
+      "C++",
+      "SKU-7",
+      "हरि",
+      "O’Brien",
+      "a.b"
+    ]
+  },
+  {
+    "input" : "Iris Studio vs Iris and IrisXYZ C++ SKU-7",
+    "markers" : false,
+    "masked" : "{{1}} vs {{2}} and IrisXYZ {{3}} {{4}}",
+    "shown" : [
+      1,
+      2,
+      3,
+      4
+    ],
+    "spans" : [
+      "Iris Studio",
+      "Iris",
+      "C++",
+      "SKU-7"
+    ],
+    "terms" : [
+      "Iris",
+      "Iris Studio",
+      "C++",
+      "SKU-7",
+      "हरि",
+      "O’Brien",
+      "a.b"
+    ]
+  },
+  {
+    "input" : "a.b O’Brien हरि",
+    "markers" : true,
+    "masked" : "{{1}} {{2}} {{3}}",
+    "shown" : [
+      1,
+      2,
+      3
+    ],
+    "spans" : [
+      "a.b",
+      "O’Brien",
+      "हरि"
+    ],
+    "terms" : [
+      "Iris",
+      "Iris Studio",
+      "C++",
+      "SKU-7",
+      "हरि",
+      "O’Brien",
+      "a.b"
+    ]
+  },
+  {
+    "input" : "a.b O’Brien हरि",
+    "markers" : false,
+    "masked" : "{{1}} {{2}} {{3}}",
+    "shown" : [
+      1,
+      2,
+      3
+    ],
+    "spans" : [
+      "a.b",
+      "O’Brien",
+      "हरि"
+    ],
+    "terms" : [
+      "Iris",
+      "Iris Studio",
+      "C++",
+      "SKU-7",
+      "हरि",
+      "O’Brien",
+      "a.b"
+    ]
+  },
+  {
+    "input" : "✓ ✔️ ✅ §§ §2",
+    "markers" : true,
+    "masked" : "{{1}} {{2}} {{3}} {{4}} {{5}}2",
+    "shown" : [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "spans" : [
+      "✓",
+      "✔️",
+      "✅",
+      "§§",
+      "§"
+    ],
+    "terms" : [
+      "Iris",
+      "Iris Studio",
+      "C++",
+      "SKU-7",
+      "हरि",
+      "O’Brien",
+      "a.b"
+    ]
+  },
+  {
+    "input" : "✓ ✔️ ✅ §§ §2",
+    "markers" : false,
+    "masked" : "✓ ✔️ ✅ §§ §2",
+    "shown" : [
+
+    ],
+    "spans" : [
+
+    ],
+    "terms" : [
+      "Iris",
+      "Iris Studio",
+      "C++",
+      "SKU-7",
+      "हरि",
+      "O’Brien",
+      "a.b"
+    ]
+  },
+  {
+    "input" : "plain text",
+    "markers" : true,
+    "masked" : "plain text",
+    "shown" : [
+
+    ],
+    "spans" : [
+
+    ],
+    "terms" : [
+      "Iris",
+      "Iris Studio",
+      "C++",
+      "SKU-7",
+      "हरि",
+      "O’Brien",
+      "a.b"
+    ]
+  },
+  {
+    "input" : "plain text",
+    "markers" : false,
+    "masked" : "plain text",
+    "shown" : [
+
+    ],
+    "spans" : [
+
+    ],
+    "terms" : [
+      "Iris",
+      "Iris Studio",
+      "C++",
+      "SKU-7",
+      "हरि",
+      "O’Brien",
+      "a.b"
+    ]
+  },
+  {
+    "input" : "a@foo & #foo &#456 @v.",
+    "markers" : true,
+    "masked" : "a@foo & {{2}} &#456 {{1}}.",
+    "shown" : [
+      1,
+      2
+    ],
+    "spans" : [
+      "@v",
+      "#foo"
+    ],
+    "terms" : [
+      "Iris",
+      "Iris Studio",
+      "C++",
+      "SKU-7",
+      "हरि",
+      "O’Brien",
+      "a.b"
+    ]
+  },
+  {
+    "input" : "a@foo & #foo &#456 @v.",
+    "markers" : false,
+    "masked" : "a@foo & {{2}} &#456 {{1}}.",
+    "shown" : [
+      1,
+      2
+    ],
+    "spans" : [
+      "@v",
+      "#foo"
+    ],
+    "terms" : [
+      "Iris",
+      "Iris Studio",
+      "C++",
+      "SKU-7",
+      "हरि",
+      "O’Brien",
+      "a.b"
+    ]
+  },
+  {
+    "input" : "https://example.org/{{9}} #next",
+    "markers" : true,
+    "masked" : "{{2}} {{3}}",
+    "shown" : [
+      2,
+      3
+    ],
+    "spans" : [
+      "{{9}}",
+      "https://example.org/{{9}}",
+      "#next"
+    ],
+    "terms" : [
+      "Iris",
+      "Iris Studio",
+      "C++",
+      "SKU-7",
+      "हरि",
+      "O’Brien",
+      "a.b"
+    ]
+  },
+  {
+    "input" : "https://example.org/{{9}} #next",
+    "markers" : false,
+    "masked" : "{{2}} {{3}}",
+    "shown" : [
+      2,
+      3
+    ],
+    "spans" : [
+      "{{9}}",
+      "https://example.org/{{9}}",
+      "#next"
+    ],
+    "terms" : [
+      "Iris",
+      "Iris Studio",
+      "C++",
+      "SKU-7",
+      "हरि",
+      "O’Brien",
+      "a.b"
+    ]
+  },
+  {
+    "input" : "See <@x> and `{{1}}` or {{1}}.",
+    "markers" : true,
+    "masked" : "See {{4}} and {{3}} or {{2}}.",
+    "shown" : [
+      2,
+      3,
+      4
+    ],
+    "spans" : [
+      "{{1}}",
+      "{{1}}",
+      "`{{1}}`",
+      "<@x>"
+    ],
+    "terms" : [
+      "Iris",
+      "Iris Studio",
+      "C++",
+      "SKU-7",
+      "हरि",
+      "O’Brien",
+      "a.b"
+    ]
+  },
+  {
+    "input" : "See <@x> and `{{1}}` or {{1}}.",
+    "markers" : false,
+    "masked" : "See {{4}} and {{3}} or {{2}}.",
+    "shown" : [
+      2,
+      3,
+      4
+    ],
+    "spans" : [
+      "{{1}}",
+      "{{1}}",
+      "`{{1}}`",
+      "<@x>"
+    ],
+    "terms" : [
+      "Iris",
+      "Iris Studio",
+      "C++",
+      "SKU-7",
+      "हरि",
+      "O’Brien",
+      "a.b"
+    ]
+  },
+  {
+    "input" : "\r\n@First\t@second\n\n#test",
+    "markers" : true,
+    "masked" : "\r\n{{1}}\t{{2}}\n\n{{3}}",
+    "shown" : [
+      1,
+      2,
+      3
+    ],
+    "spans" : [
+      "@First",
+      "@second",
+      "#test"
+    ],
+    "terms" : [
+      "Iris",
+      "Iris Studio",
+      "C++",
+      "SKU-7",
+      "हरि",
+      "O’Brien",
+      "a.b"
+    ]
+  },
+  {
+    "input" : "\r\n@First\t@second\n\n#test",
+    "markers" : false,
+    "masked" : "\r\n{{1}}\t{{2}}\n\n{{3}}",
+    "shown" : [
+      1,
+      2,
+      3
+    ],
+    "spans" : [
+      "@First",
+      "@second",
+      "#test"
+    ],
+    "terms" : [
+      "Iris",
+      "Iris Studio",
+      "C++",
+      "SKU-7",
+      "हरि",
+      "O’Brien",
+      "a.b"
+    ]
+  },
+  {
+    "input" : "कृपया @रोहित को #प्रोजेक्ट भेजना",
+    "markers" : true,
+    "masked" : "कृपया {{1}} को {{2}} भेजना",
+    "shown" : [
+      1,
+      2
+    ],
+    "spans" : [
+      "@रोहित",
+      "#प्रोजेक्ट"
+    ],
+    "terms" : [
+      "Iris",
+      "Iris Studio",
+      "C++",
+      "SKU-7",
+      "हरि",
+      "O’Brien",
+      "a.b"
+    ]
+  },
+  {
+    "input" : "कृपया @रोहित को #प्रोजेक्ट भेजना",
+    "markers" : false,
+    "masked" : "कृपया {{1}} को {{2}} भेजना",
+    "shown" : [
+      1,
+      2
+    ],
+    "spans" : [
+      "@रोहित",
+      "#प्रोजेक्ट"
+    ],
+    "terms" : [
+      "Iris",
+      "Iris Studio",
+      "C++",
+      "SKU-7",
+      "हरि",
+      "O’Brien",
+      "a.b"
+    ]
+  },
+  {
+    "input" : "",
+    "markers" : true,
+    "masked" : "",
+    "shown" : [
+
+    ],
+    "spans" : [
+
+    ],
+    "terms" : [
+      "Iris",
+      "Iris Studio",
+      "C++",
+      "SKU-7",
+      "हरि",
+      "O’Brien",
+      "a.b"
+    ]
+  },
+  {
+    "input" : "",
+    "markers" : false,
+    "masked" : "",
+    "shown" : [
+
+    ],
+    "spans" : [
+
+    ],
+    "terms" : [
+      "Iris",
+      "Iris Studio",
+      "C++",
+      "SKU-7",
+      "हरि",
+      "O’Brien",
+      "a.b"
+    ]
+  },
+  {
+    "input" : ":smile::wave: !",
+    "markers" : true,
+    "masked" : "{{1}}{{2}} !",
+    "shown" : [
+      1,
+      2
+    ],
+    "spans" : [
+      ":smile:",
+      ":wave:"
+    ],
+    "terms" : [
+      "Iris",
+      "Iris Studio",
+      "C++",
+      "SKU-7",
+      "हरि",
+      "O’Brien",
+      "a.b"
+    ]
+  },
+  {
+    "input" : ":smile::wave: !",
+    "markers" : false,
+    "masked" : "{{1}}{{2}} !",
+    "shown" : [
+      1,
+      2
+    ],
+    "spans" : [
+      ":smile:",
+      ":wave:"
+    ],
+    "terms" : [
+      "Iris",
+      "Iris Studio",
+      "C++",
+      "SKU-7",
+      "हरि",
+      "O’Brien",
+      "a.b"
+    ]
+  }
+]

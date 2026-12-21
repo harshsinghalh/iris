@@ -1,0 +1,543 @@
+[
+  {
+    "a" : "",
+    "b" : "",
+    "count" : 0,
+    "kind" : "unchanged",
+    "segments" : [
+
+    ],
+    "text" : "",
+    "tokens" : [
+
+    ]
+  },
+  {
+    "a" : "Already clean.",
+    "b" : "Already clean.",
+    "count" : 0,
+    "kind" : "unchanged",
+    "segments" : [
+      [
+        "same",
+        "Already clean."
+      ]
+    ],
+    "text" : "Already clean.",
+    "tokens" : [
+      "Already",
+      " ",
+      "clean",
+      "."
+    ]
+  },
+  {
+    "a" : "i am here",
+    "b" : "I am here.",
+    "count" : 1,
+    "kind" : "minor",
+    "segments" : [
+      [
+        "removed",
+        "i"
+      ],
+      [
+        "added",
+        "I"
+      ],
+      [
+        "same",
+        " am here"
+      ],
+      [
+        "added",
+        "."
+      ]
+    ],
+    "text" : "I am here.",
+    "tokens" : [
+      "i",
+      " ",
+      "am",
+      " ",
+      "here"
+    ]
+  },
+  {
+    "a" : "its ready",
+    "b" : "it's ready",
+    "count" : 1,
+    "kind" : "minor",
+    "segments" : [
+      [
+        "removed",
+        "its"
+      ],
+      [
+        "added",
+        "it's"
+      ],
+      [
+        "same",
+        " ready"
+      ]
+    ],
+    "text" : "it's ready",
+    "tokens" : [
+      "its",
+      " ",
+      "ready"
+    ]
+  },
+  {
+    "a" : "we was in the room",
+    "b" : "we were in the room",
+    "count" : 1,
+    "kind" : "minor",
+    "segments" : [
+      [
+        "same",
+        "we "
+      ],
+      [
+        "removed",
+        "was"
+      ],
+      [
+        "added",
+        "were"
+      ],
+      [
+        "same",
+        " in the room"
+      ]
+    ],
+    "text" : "we were in the room",
+    "tokens" : [
+      "we",
+      " ",
+      "was",
+      " ",
+      "in",
+      " ",
+      "the",
+      " ",
+      "room"
+    ]
+  },
+  {
+    "a" : "one two three",
+    "b" : "four five six",
+    "count" : 3,
+    "kind" : "minor",
+    "segments" : [
+      [
+        "removed",
+        "one two three"
+      ],
+      [
+        "added",
+        "four five six"
+      ]
+    ],
+    "text" : "four five six",
+    "tokens" : [
+      "one",
+      " ",
+      "two",
+      " ",
+      "three"
+    ]
+  },
+  {
+    "a" : "same foo bar here",
+    "b" : "same baz quux here",
+    "count" : 2,
+    "kind" : "minor",
+    "segments" : [
+      [
+        "same",
+        "same "
+      ],
+      [
+        "removed",
+        "foo bar"
+      ],
+      [
+        "added",
+        "baz quux"
+      ],
+      [
+        "same",
+        " here"
+      ]
+    ],
+    "text" : "same baz quux here",
+    "tokens" : [
+      "same",
+      " ",
+      "foo",
+      " ",
+      "bar",
+      " ",
+      "here"
+    ]
+  },
+  {
+    "a" : "🇮🇳 👩🏽‍💻",
+    "b" : "🇮🇳 🧑‍🚀",
+    "count" : 0,
+    "kind" : "minor",
+    "segments" : [
+      [
+        "same",
+        "🇮🇳 "
+      ],
+      [
+        "removed",
+        "👩🏽‍💻"
+      ],
+      [
+        "added",
+        "🧑‍🚀"
+      ]
+    ],
+    "text" : "🇮🇳 🧑‍🚀",
+    "tokens" : [
+      "🇮🇳",
+      " ",
+      "👩🏽‍💻"
+    ]
+  },
+  {
+    "a" : "its कल",
+    "b" : "it’s आज",
+    "count" : 2,
+    "kind" : "minor",
+    "segments" : [
+      [
+        "removed",
+        "its कल"
+      ],
+      [
+        "added",
+        "it’s आज"
+      ]
+    ],
+    "text" : "it’s आज",
+    "tokens" : [
+      "its",
+      " ",
+      "कल"
+    ]
+  },
+  {
+    "a" : "a b a",
+    "b" : "a a",
+    "count" : 1,
+    "kind" : "minor",
+    "segments" : [
+      [
+        "same",
+        "a "
+      ],
+      [
+        "removed",
+        "b "
+      ],
+      [
+        "same",
+        "a"
+      ]
+    ],
+    "text" : "a a",
+    "tokens" : [
+      "a",
+      " ",
+      "b",
+      " ",
+      "a"
+    ]
+  },
+  {
+    "a" : "hello,world",
+    "b" : "hello, world!",
+    "count" : 0,
+    "kind" : "minor",
+    "segments" : [
+      [
+        "same",
+        "hello,"
+      ],
+      [
+        "added",
+        " "
+      ],
+      [
+        "same",
+        "world"
+      ],
+      [
+        "added",
+        "!"
+      ]
+    ],
+    "text" : "hello, world!",
+    "tokens" : [
+      "hello",
+      ",",
+      "world"
+    ]
+  },
+  {
+    "a" : "one two three four five six",
+    "b" : "a b c four five six",
+    "count" : 3,
+    "kind" : "heavy",
+    "segments" : [
+      [
+        "removed",
+        "one two three"
+      ],
+      [
+        "added",
+        "a b c"
+      ],
+      [
+        "same",
+        " four five six"
+      ]
+    ],
+    "text" : "a b c four five six",
+    "tokens" : [
+      "one",
+      " ",
+      "two",
+      " ",
+      "three",
+      " ",
+      "four",
+      " ",
+      "five",
+      " ",
+      "six"
+    ]
+  },
+  {
+    "a" : "a b c d e f g h i j",
+    "b" : "k l m n e f g h i j",
+    "count" : 4,
+    "kind" : "minor",
+    "segments" : [
+      [
+        "removed",
+        "a b c d"
+      ],
+      [
+        "added",
+        "k l m n"
+      ],
+      [
+        "same",
+        " e f g h i j"
+      ]
+    ],
+    "text" : "k l m n e f g h i j",
+    "tokens" : [
+      "a",
+      " ",
+      "b",
+      " ",
+      "c",
+      " ",
+      "d",
+      " ",
+      "e",
+      " ",
+      "f",
+      " ",
+      "g",
+      " ",
+      "h",
+      " ",
+      "i",
+      " ",
+      "j"
+    ]
+  },
+  {
+    "a" : "a b c d e f g h i j",
+    "b" : "k l m n o f g h i j",
+    "count" : 5,
+    "kind" : "heavy",
+    "segments" : [
+      [
+        "removed",
+        "a b c d e"
+      ],
+      [
+        "added",
+        "k l m n o"
+      ],
+      [
+        "same",
+        " f g h i j"
+      ]
+    ],
+    "text" : "k l m n o f g h i j",
+    "tokens" : [
+      "a",
+      " ",
+      "b",
+      " ",
+      "c",
+      " ",
+      "d",
+      " ",
+      "e",
+      " ",
+      "f",
+      " ",
+      "g",
+      " ",
+      "h",
+      " ",
+      "i",
+      " ",
+      "j"
+    ]
+  },
+  {
+    "a" : "call {{1}} now",
+    "b" : "call {{1}} later",
+    "count" : 1,
+    "kind" : "minor",
+    "segments" : [
+      [
+        "same",
+        "call {{1}} "
+      ],
+      [
+        "removed",
+        "now"
+      ],
+      [
+        "added",
+        "later"
+      ]
+    ],
+    "text" : "call {{1}} later",
+    "tokens" : [
+      "call",
+      " ",
+      "{{1}}",
+      " ",
+      "now"
+    ]
+  },
+  {
+    "a" : "",
+    "b" : "hello",
+    "count" : 0,
+    "kind" : "unchanged",
+    "segments" : [
+
+    ],
+    "text" : "",
+    "tokens" : [
+
+    ]
+  },
+  {
+    "a" : "goodbye",
+    "b" : "",
+    "count" : 1,
+    "kind" : "minor",
+    "segments" : [
+      [
+        "removed",
+        "goodbye"
+      ]
+    ],
+    "text" : "",
+    "tokens" : [
+      "goodbye"
+    ]
+  },
+  {
+    "a" : "  hi\t",
+    "b" : "Hello",
+    "count" : 1,
+    "kind" : "minor",
+    "segments" : [
+      [
+        "same",
+        "  "
+      ],
+      [
+        "removed",
+        "hi"
+      ],
+      [
+        "added",
+        "Hello"
+      ],
+      [
+        "same",
+        "\t"
+      ]
+    ],
+    "text" : "  Hello\t",
+    "tokens" : [
+      "  ",
+      "hi",
+      "\t"
+    ]
+  },
+  {
+    "a" : "one\n\ntwo",
+    "b" : "one\n\nthree",
+    "count" : 1,
+    "kind" : "minor",
+    "segments" : [
+      [
+        "same",
+        "one\n\n"
+      ],
+      [
+        "removed",
+        "two"
+      ],
+      [
+        "added",
+        "three"
+      ]
+    ],
+    "text" : "one\n\nthree",
+    "tokens" : [
+      "one",
+      "\n\n",
+      "two"
+    ]
+  },
+  {
+    "a" : "rock’n’roll",
+    "b" : "rock and roll",
+    "count" : 3,
+    "kind" : "minor",
+    "segments" : [
+      [
+        "removed",
+        "rock’n’roll"
+      ],
+      [
+        "added",
+        "rock and roll"
+      ]
+    ],
+    "text" : "rock and roll",
+    "tokens" : [
+      "rock’n’roll"
+    ]
+  }
+]

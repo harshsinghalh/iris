@@ -1,0 +1,2882 @@
+[
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": false,
+    "translated": false,
+    "known": false,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": false,
+    "translated": false,
+    "known": false,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": false,
+    "translated": false,
+    "known": false,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": false,
+    "translated": false,
+    "known": false,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": false,
+    "translated": false,
+    "known": false,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": false,
+    "translated": false,
+    "known": false,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": false,
+    "translated": false,
+    "known": true,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": false,
+    "translated": false,
+    "known": true,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": false,
+    "translated": false,
+    "known": true,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": false,
+    "translated": false,
+    "known": true,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": false,
+    "translated": false,
+    "known": true,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": false,
+    "translated": false,
+    "known": true,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": false,
+    "translated": true,
+    "known": false,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": false,
+    "translated": true,
+    "known": false,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": false,
+    "translated": true,
+    "known": false,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": false,
+    "translated": true,
+    "known": false,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": false,
+    "translated": true,
+    "known": false,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": false,
+    "translated": true,
+    "known": false,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": false,
+    "translated": true,
+    "known": true,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": false,
+    "translated": true,
+    "known": true,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": false,
+    "translated": true,
+    "known": true,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": false,
+    "translated": true,
+    "known": true,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": false,
+    "translated": true,
+    "known": true,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": false,
+    "translated": true,
+    "known": true,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": true,
+    "translated": false,
+    "known": false,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": true,
+    "translated": false,
+    "known": false,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": true,
+    "translated": false,
+    "known": false,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": true,
+    "translated": false,
+    "known": false,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": true,
+    "translated": false,
+    "known": false,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": true,
+    "translated": false,
+    "known": false,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": true,
+    "translated": false,
+    "known": true,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": true,
+    "translated": false,
+    "known": true,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": true,
+    "translated": false,
+    "known": true,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": true,
+    "translated": false,
+    "known": true,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": true,
+    "translated": false,
+    "known": true,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": true,
+    "translated": false,
+    "known": true,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": true,
+    "translated": true,
+    "known": false,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": true,
+    "translated": true,
+    "known": false,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": true,
+    "translated": true,
+    "known": false,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": true,
+    "translated": true,
+    "known": false,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": true,
+    "translated": true,
+    "known": false,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": true,
+    "translated": true,
+    "known": false,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": true,
+    "translated": true,
+    "known": true,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": true,
+    "translated": true,
+    "known": true,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": true,
+    "translated": true,
+    "known": true,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": true,
+    "translated": true,
+    "known": true,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": true,
+    "translated": true,
+    "known": true,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": false,
+    "editable": true,
+    "translated": true,
+    "known": true,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "review"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": false,
+    "translated": false,
+    "known": false,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": false,
+    "translated": false,
+    "known": false,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": false,
+    "translated": false,
+    "known": false,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": false,
+    "translated": false,
+    "known": false,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": false,
+    "translated": false,
+    "known": false,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": false,
+    "translated": false,
+    "known": false,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": false,
+    "translated": false,
+    "known": true,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": false,
+    "translated": false,
+    "known": true,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": false,
+    "translated": false,
+    "known": true,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": false,
+    "translated": false,
+    "known": true,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": false,
+    "translated": false,
+    "known": true,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": false,
+    "translated": false,
+    "known": true,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": false,
+    "translated": true,
+    "known": false,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": false,
+    "translated": true,
+    "known": false,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": false,
+    "translated": true,
+    "known": false,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": false,
+    "translated": true,
+    "known": false,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": false,
+    "translated": true,
+    "known": false,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": false,
+    "translated": true,
+    "known": false,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": false,
+    "translated": true,
+    "known": true,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": false,
+    "translated": true,
+    "known": true,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": false,
+    "translated": true,
+    "known": true,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": false,
+    "translated": true,
+    "known": true,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": false,
+    "translated": true,
+    "known": true,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": false,
+    "translated": true,
+    "known": true,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": true,
+    "translated": false,
+    "known": false,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": true,
+    "translated": false,
+    "known": false,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": true,
+    "translated": false,
+    "known": false,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": true,
+    "translated": false,
+    "known": false,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": true,
+    "translated": false,
+    "known": false,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": true,
+    "translated": false,
+    "known": false,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": true,
+    "translated": false,
+    "known": true,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": true,
+    "translated": false,
+    "known": true,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": true,
+    "translated": false,
+    "known": true,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": true,
+    "translated": false,
+    "known": true,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": true,
+    "translated": false,
+    "known": true,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": true,
+    "translated": false,
+    "known": true,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": true,
+    "translated": true,
+    "known": false,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": true,
+    "translated": true,
+    "known": false,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": true,
+    "translated": true,
+    "known": false,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": true,
+    "translated": true,
+    "known": false,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": true,
+    "translated": true,
+    "known": false,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": true,
+    "translated": true,
+    "known": false,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": true,
+    "translated": true,
+    "known": true,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": true,
+    "translated": true,
+    "known": true,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": true,
+    "translated": true,
+    "known": true,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": true,
+    "translated": true,
+    "known": true,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": true,
+    "translated": true,
+    "known": true,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "heavy",
+    "panel": true,
+    "editable": true,
+    "translated": true,
+    "known": true,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": false,
+    "translated": false,
+    "known": false,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "review"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": false,
+    "translated": false,
+    "known": false,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "review"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": false,
+    "translated": false,
+    "known": false,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "review"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": false,
+    "translated": false,
+    "known": false,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "review"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": false,
+    "translated": false,
+    "known": false,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "review"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": false,
+    "translated": false,
+    "known": false,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "review"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": false,
+    "translated": false,
+    "known": true,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "review"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": false,
+    "translated": false,
+    "known": true,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "review"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": false,
+    "translated": false,
+    "known": true,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "review"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": false,
+    "translated": false,
+    "known": true,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "review"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": false,
+    "translated": false,
+    "known": true,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "review"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": false,
+    "translated": false,
+    "known": true,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "review"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": false,
+    "translated": true,
+    "known": false,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "review"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": false,
+    "translated": true,
+    "known": false,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "review"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": false,
+    "translated": true,
+    "known": false,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "review"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": false,
+    "translated": true,
+    "known": false,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "review"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": false,
+    "translated": true,
+    "known": false,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "review"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": false,
+    "translated": true,
+    "known": false,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "review"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": false,
+    "translated": true,
+    "known": true,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "review"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": false,
+    "translated": true,
+    "known": true,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "review"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": false,
+    "translated": true,
+    "known": true,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "review"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": false,
+    "translated": true,
+    "known": true,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "review"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": false,
+    "translated": true,
+    "known": true,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "review"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": false,
+    "translated": true,
+    "known": true,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "review"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": true,
+    "translated": false,
+    "known": false,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "replace"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": true,
+    "translated": false,
+    "known": false,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": true,
+    "translated": false,
+    "known": false,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": true,
+    "translated": false,
+    "known": false,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "replace"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": true,
+    "translated": false,
+    "known": false,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": true,
+    "translated": false,
+    "known": false,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": true,
+    "translated": false,
+    "known": true,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": true,
+    "translated": false,
+    "known": true,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": true,
+    "translated": false,
+    "known": true,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": true,
+    "translated": false,
+    "known": true,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "replace"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": true,
+    "translated": false,
+    "known": true,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "replace"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": true,
+    "translated": false,
+    "known": true,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "replace"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": true,
+    "translated": true,
+    "known": false,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "review"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": true,
+    "translated": true,
+    "known": false,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "review"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": true,
+    "translated": true,
+    "known": false,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "review"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": true,
+    "translated": true,
+    "known": false,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "review"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": true,
+    "translated": true,
+    "known": false,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "review"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": true,
+    "translated": true,
+    "known": false,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "review"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": true,
+    "translated": true,
+    "known": true,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "review"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": true,
+    "translated": true,
+    "known": true,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "review"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": true,
+    "translated": true,
+    "known": true,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "review"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": true,
+    "translated": true,
+    "known": true,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "review"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": true,
+    "translated": true,
+    "known": true,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "review"
+  },
+  {
+    "verdict": "minor",
+    "panel": false,
+    "editable": true,
+    "translated": true,
+    "known": true,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "review"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": false,
+    "translated": false,
+    "known": false,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": false,
+    "translated": false,
+    "known": false,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": false,
+    "translated": false,
+    "known": false,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": false,
+    "translated": false,
+    "known": false,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": false,
+    "translated": false,
+    "known": false,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": false,
+    "translated": false,
+    "known": false,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": false,
+    "translated": false,
+    "known": true,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": false,
+    "translated": false,
+    "known": true,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": false,
+    "translated": false,
+    "known": true,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": false,
+    "translated": false,
+    "known": true,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": false,
+    "translated": false,
+    "known": true,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": false,
+    "translated": false,
+    "known": true,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": false,
+    "translated": true,
+    "known": false,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": false,
+    "translated": true,
+    "known": false,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": false,
+    "translated": true,
+    "known": false,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": false,
+    "translated": true,
+    "known": false,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": false,
+    "translated": true,
+    "known": false,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": false,
+    "translated": true,
+    "known": false,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": false,
+    "translated": true,
+    "known": true,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": false,
+    "translated": true,
+    "known": true,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": false,
+    "translated": true,
+    "known": true,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": false,
+    "translated": true,
+    "known": true,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": false,
+    "translated": true,
+    "known": true,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": false,
+    "translated": true,
+    "known": true,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": true,
+    "translated": false,
+    "known": false,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": true,
+    "translated": false,
+    "known": false,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": true,
+    "translated": false,
+    "known": false,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": true,
+    "translated": false,
+    "known": false,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": true,
+    "translated": false,
+    "known": false,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": true,
+    "translated": false,
+    "known": false,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": true,
+    "translated": false,
+    "known": true,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": true,
+    "translated": false,
+    "known": true,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": true,
+    "translated": false,
+    "known": true,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": true,
+    "translated": false,
+    "known": true,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": true,
+    "translated": false,
+    "known": true,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": true,
+    "translated": false,
+    "known": true,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": true,
+    "translated": true,
+    "known": false,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": true,
+    "translated": true,
+    "known": false,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": true,
+    "translated": true,
+    "known": false,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": true,
+    "translated": true,
+    "known": false,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": true,
+    "translated": true,
+    "known": false,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": true,
+    "translated": true,
+    "known": false,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": true,
+    "translated": true,
+    "known": true,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": true,
+    "translated": true,
+    "known": true,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": true,
+    "translated": true,
+    "known": true,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": true,
+    "translated": true,
+    "known": true,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": true,
+    "translated": true,
+    "known": true,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "minor",
+    "panel": true,
+    "editable": true,
+    "translated": true,
+    "known": true,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": false,
+    "translated": false,
+    "known": false,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": false,
+    "translated": false,
+    "known": false,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": false,
+    "translated": false,
+    "known": false,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": false,
+    "translated": false,
+    "known": false,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": false,
+    "translated": false,
+    "known": false,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": false,
+    "translated": false,
+    "known": false,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": false,
+    "translated": false,
+    "known": true,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": false,
+    "translated": false,
+    "known": true,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": false,
+    "translated": false,
+    "known": true,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": false,
+    "translated": false,
+    "known": true,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": false,
+    "translated": false,
+    "known": true,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": false,
+    "translated": false,
+    "known": true,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": false,
+    "translated": true,
+    "known": false,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": false,
+    "translated": true,
+    "known": false,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": false,
+    "translated": true,
+    "known": false,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": false,
+    "translated": true,
+    "known": false,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": false,
+    "translated": true,
+    "known": false,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": false,
+    "translated": true,
+    "known": false,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": false,
+    "translated": true,
+    "known": true,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": false,
+    "translated": true,
+    "known": true,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": false,
+    "translated": true,
+    "known": true,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": false,
+    "translated": true,
+    "known": true,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": false,
+    "translated": true,
+    "known": true,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": false,
+    "translated": true,
+    "known": true,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": true,
+    "translated": false,
+    "known": false,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": true,
+    "translated": false,
+    "known": false,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": true,
+    "translated": false,
+    "known": false,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": true,
+    "translated": false,
+    "known": false,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": true,
+    "translated": false,
+    "known": false,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": true,
+    "translated": false,
+    "known": false,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": true,
+    "translated": false,
+    "known": true,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": true,
+    "translated": false,
+    "known": true,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": true,
+    "translated": false,
+    "known": true,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": true,
+    "translated": false,
+    "known": true,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": true,
+    "translated": false,
+    "known": true,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": true,
+    "translated": false,
+    "known": true,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": true,
+    "translated": true,
+    "known": false,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": true,
+    "translated": true,
+    "known": false,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": true,
+    "translated": true,
+    "known": false,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": true,
+    "translated": true,
+    "known": false,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": true,
+    "translated": true,
+    "known": false,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": true,
+    "translated": true,
+    "known": false,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": true,
+    "translated": true,
+    "known": true,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": true,
+    "translated": true,
+    "known": true,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": true,
+    "translated": true,
+    "known": true,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": true,
+    "translated": true,
+    "known": true,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": true,
+    "translated": true,
+    "known": true,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": false,
+    "editable": true,
+    "translated": true,
+    "known": true,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "unchanged"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": false,
+    "translated": false,
+    "known": false,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": false,
+    "translated": false,
+    "known": false,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": false,
+    "translated": false,
+    "known": false,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": false,
+    "translated": false,
+    "known": false,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": false,
+    "translated": false,
+    "known": false,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": false,
+    "translated": false,
+    "known": false,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": false,
+    "translated": false,
+    "known": true,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": false,
+    "translated": false,
+    "known": true,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": false,
+    "translated": false,
+    "known": true,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": false,
+    "translated": false,
+    "known": true,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": false,
+    "translated": false,
+    "known": true,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": false,
+    "translated": false,
+    "known": true,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": false,
+    "translated": true,
+    "known": false,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": false,
+    "translated": true,
+    "known": false,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": false,
+    "translated": true,
+    "known": false,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": false,
+    "translated": true,
+    "known": false,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": false,
+    "translated": true,
+    "known": false,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": false,
+    "translated": true,
+    "known": false,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": false,
+    "translated": true,
+    "known": true,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": false,
+    "translated": true,
+    "known": true,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": false,
+    "translated": true,
+    "known": true,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": false,
+    "translated": true,
+    "known": true,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": false,
+    "translated": true,
+    "known": true,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": false,
+    "translated": true,
+    "known": true,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": true,
+    "translated": false,
+    "known": false,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": true,
+    "translated": false,
+    "known": false,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": true,
+    "translated": false,
+    "known": false,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": true,
+    "translated": false,
+    "known": false,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": true,
+    "translated": false,
+    "known": false,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": true,
+    "translated": false,
+    "known": false,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": true,
+    "translated": false,
+    "known": true,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": true,
+    "translated": false,
+    "known": true,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": true,
+    "translated": false,
+    "known": true,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": true,
+    "translated": false,
+    "known": true,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": true,
+    "translated": false,
+    "known": true,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": true,
+    "translated": false,
+    "known": true,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": true,
+    "translated": true,
+    "known": false,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": true,
+    "translated": true,
+    "known": false,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": true,
+    "translated": true,
+    "known": false,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": true,
+    "translated": true,
+    "known": false,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": true,
+    "translated": true,
+    "known": false,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": true,
+    "translated": true,
+    "known": false,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": true,
+    "translated": true,
+    "known": true,
+    "holds": false,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": true,
+    "translated": true,
+    "known": true,
+    "holds": false,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": true,
+    "translated": true,
+    "known": true,
+    "holds": false,
+    "ms": 4001,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": true,
+    "translated": true,
+    "known": true,
+    "holds": true,
+    "ms": 3999,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": true,
+    "translated": true,
+    "known": true,
+    "holds": true,
+    "ms": 4000,
+    "desktop": "abort"
+  },
+  {
+    "verdict": "unchanged",
+    "panel": true,
+    "editable": true,
+    "translated": true,
+    "known": true,
+    "holds": true,
+    "ms": 4001,
+    "desktop": "abort"
+  }
+]
